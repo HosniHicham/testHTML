@@ -1,612 +1,2371 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07182a">
-  <meta name="description" content="عقار AQAR الجزائر — منصتك الشاملة لاكتشاف العقارات السكنية والتجارية والصناعية والفلاحية والاستثمارية للبيع والإيجار.">
-  <meta name="monetag" content="7cccd8512ea9d3687a10f724b1156702">
-  <title>عقار AQAR الجزائر | كل العقارات في منصة واحدة</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محرك War Era الاقتصادي الموحد — الموسوعة والإنتاج والمخزون والتوظيف والنقل</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --card: #121c2e;
+    --card-inner: #0c1424;
+    --border: #23344f;
+    --teal: #14b8a6;
+    --cyan: #22d3ee;
+    --gold: #f59e0b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --profit: #22c55e;
+    --loss: #ef4444;
+    --warn: #f59e0b;
+  }
 
-  <link rel="icon" type="image/jpeg" href="logo.jpg">
+  * {
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  }
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  body {
+    margin: 0;
+    padding: 12px;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
 
-  <style>
-    :root{--bg:#07182a;--panel:#0d2238;--panel2:#112b43;--line:rgba(133,178,204,.18);--teal:#08b6ad;--teal2:#087f83;--text:#f4f8fc;--muted:#a8bacb;--white:#fff;--green:#12c982;--blue:#268df2;--shadow:0 14px 34px rgba(0,0,0,.26)}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--text);font-family:"Cairo",sans-serif}
-    button,input,select{font:inherit}
-    button{cursor:pointer}
-    a{color:inherit;text-decoration:none}
-    .container{width:min(1500px,94%);margin:auto}
+  .app-shell {
+    max-width: 920px;
+    margin: 0 auto 48px;
+  }
 
-    .topbar{height:76px;background:#061629;border-bottom:1px solid var(--line);display:flex;align-items:center;position:relative;z-index:20}
-    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{display:flex;align-items:center;gap:12px;min-width:210px}
-    .brand-logo{width:58px;height:58px;border-radius:12px;object-fit:cover;display:block;flex-shrink:0;border:1px solid rgba(214,190,140,.45);box-shadow:0 4px 14px rgba(0,0,0,.45)}
-    .brand-name{font-size:18px;font-weight:900;line-height:1.35}
-    .brand-name small{display:block;color:var(--muted);font-size:10px;font-weight:500;direction:ltr;text-align:right;letter-spacing:1px}
-    .nav-links{display:flex;align-items:center;gap:30px;color:#d5e1eb;font-size:14px}
-    .nav-links a{padding:9px 0;transition:.2s}
-    .nav-links a:hover,.nav-links a.active{color:#40d6ce}
-    .nav-links a.active{border-bottom:2px solid var(--teal)}
-    .nav-actions{display:flex;align-items:center;gap:10px}
-    .btn{border:0;border-radius:24px;padding:10px 20px;font-weight:800;transition:.2s}
-    .btn-primary{background:linear-gradient(135deg,#0cbeb3,#087f83);color:white;box-shadow:0 7px 18px #00a79b30}
-    .btn-primary:hover{filter:brightness(1.12);transform:translateY(-1px)}
-    .btn-ghost{background:#102941;border:1px solid var(--line);color:white}
-    .language{background:#0d2238;color:white;border:1px solid var(--line);border-radius:20px;padding:8px 12px}
-    .menu-toggle{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 11px;font-size:20px}
+  header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
 
-    .hero{min-height:310px;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;
-      background:linear-gradient(90deg,rgba(4,19,35,.38),rgba(4,19,35,.80) 48%,rgba(4,19,35,.35)),
-      url("https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=2000&q=85") center/cover,
-      linear-gradient(135deg,#183b59,#0a1c31)}
-    .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07182a 0%,transparent 34%,rgba(3,16,29,.18) 100%)}
-    .hero-content{position:relative;z-index:1;width:min(950px,92%);padding:34px 0}
-    .hero h1{font-size:clamp(26px,4vw,42px);margin:0 0 6px;font-weight:900;text-shadow:0 3px 15px #000}
-    .hero p{margin:0 0 24px;color:#e0e9f2;font-weight:600}
-    .hero-label{display:inline-block;background:#071c2dcc;border:1px solid #08b6ad80;border-radius:30px;padding:6px 17px;margin-bottom:12px;font-size:12px;color:#46e0d7;font-weight:800}
-    .search-box{background:#fff;border-radius:40px;padding:7px;display:flex;gap:5px;align-items:center;box-shadow:0 12px 35px #0005;max-width:950px;margin:auto}
-    .search-box input{border:0;outline:0;min-width:0;flex:1;padding:10px 17px;color:#26384a;background:transparent}
-    .search-box select{border:0;outline:0;background:#f4f7f9;color:#3a4d5e;border-radius:25px;padding:11px 14px;max-width:190px}
-    .search-box button{min-width:110px}
-    .trust-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:17px}
-    .trust-pill{border:1px solid #08b6ad80;background:#071c2dcc;border-radius:30px;padding:7px 16px;color:#eafafa;font-size:13px;font-weight:700}
-    .trust-pill span{color:#20d4cb;margin-left:6px}
+  header h1 {
+    margin: 0;
+    font-size: 1.18rem;
+    color: var(--cyan);
+  }
 
-    .section{padding:26px 0}
-    .section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:15px}
-    .section-head h2{font-size:20px;margin:0;font-weight:900}
-    .section-head h2:after{content:"";display:block;width:50px;height:3px;background:var(--teal);margin-top:5px;border-radius:5px}
-    .text-link{color:#39d4cc;font-size:13px;font-weight:800}
+  header p {
+    margin: 3px 0 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
 
-    .categories{display:grid;grid-template-columns:repeat(7,1fr);gap:13px}
-    .category{height:115px;border:1px solid var(--line);border-radius:15px;overflow:hidden;position:relative;display:flex;align-items:end;justify-content:center;padding:12px;background-size:cover;background-position:center;isolation:isolate;transition:.2s;text-align:center}
-    .category:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(2,12,22,.95),rgba(2,12,22,.03) 85%);z-index:-1}
-    .category:hover{transform:translateY(-4px);border-color:var(--teal)}
-    .category strong{font-size:13px;text-shadow:0 2px 5px #000}
-    .category .cat-icon{position:absolute;top:19px;font-size:24px;text-shadow:0 2px 5px #000}
+  .mode-switch {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
 
-    .main-grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(300px,1fr);gap:16px;align-items:stretch}
-    .listing-area,.map-panel{background:#0b2035;border:1px solid var(--line);border-radius:18px;padding:14px;min-width:0}
-    .listing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-    .property-card{background:#f7fafc;color:#142536;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);position:relative}
-    .property-image{height:165px;position:relative;background:#dbe5ed}
-    .property-image img{width:100%;height:100%;object-fit:cover;display:block}
-    .tag{position:absolute;top:11px;right:11px;border-radius:18px;padding:4px 12px;color:white;font-size:12px;font-weight:800}
-    .tag.sale{background:var(--green)}
-    .tag.rent{background:var(--blue)}
-    .favorite{position:absolute;top:9px;left:10px;border:0;border-radius:50%;width:36px;height:36px;background:#07182a70;color:white;font-size:23px;line-height:1}
-    .favorite.saved{color:#ff6b87;background:#fff}
-    .property-info{padding:11px 12px 13px}
-    .price{font-size:19px;color:#087c7c;font-weight:900;margin:0}
-    .property-title{font-size:14px;font-weight:800;margin:2px 0 8px;min-height:25px}
-    .property-type{display:inline-block;background:#e3f5f3;color:#087c7c;border-radius:20px;padding:3px 9px;font-size:10px;font-weight:800;margin-bottom:8px}
-    .features{display:flex;flex-wrap:wrap;gap:10px;color:#667887;font-size:11px;margin-bottom:10px}
-    .property-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
-    .location{font-size:11px;color:#627383}
-    .details-btn{border:0;border-radius:22px;background:#078e8b;color:#fff;padding:7px 13px;font-size:11px;font-weight:800}
-
-    .map-panel{display:flex;flex-direction:column}
-    #map{height:100%;min-height:370px;border-radius:13px;overflow:hidden;z-index:1}
-    .map-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font-weight:900}
-    .map-title span{color:#28c9c1}
-
-    .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#081a2c;padding:20px 0;margin-top:0}
-    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-    .stat{display:flex;align-items:center;justify-content:center;gap:13px;text-align:center;border-left:1px solid var(--line);padding:8px}
-    .stat:last-child{border:0}
-    .stat-icon{font-size:26px;color:#0bc0b7}
-    .stat strong{display:block;font-size:20px}
-    .stat small{color:var(--muted)}
-
-    .platform-intro{background:#0d2238;border:1px solid var(--line);border-radius:17px;padding:20px;margin-top:10px}
-    .platform-intro h3{margin:0 0 8px;color:#42d8d0;font-size:18px}
-    .platform-intro p{margin:0;color:var(--muted);line-height:1.9;font-size:13px}
-
-    footer{padding:25px 0 32px;background:#061629;color:var(--muted);font-size:13px}
-    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-    .footer-links{display:flex;gap:20px;flex-wrap:wrap}
-
-    .modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:18px;z-index:100}
-    .modal.show{display:grid}
-    .modal-card{background:#10263c;border:1px solid var(--line);border-radius:18px;max-width:570px;width:100%;overflow:hidden;box-shadow:0 25px 80px #0008}
-    .modal-card img{width:100%;height:250px;object-fit:cover;display:block}
-    .modal-body{padding:20px}
-    .modal-close{float:left;border:0;background:#203c55;color:white;border-radius:50%;width:32px;height:32px;font-size:20px}
-    .modal-body h3{margin:0 0 6px}
-    .modal-body p{color:var(--muted);line-height:1.8}
-    .empty{display:none;color:#b8c9d8;text-align:center;padding:25px;grid-column:1/-1}
-
-    @media(max-width:1050px){
-      .nav-links{gap:15px}
-      .categories{grid-template-columns:repeat(4,1fr)}
-      .main-grid{grid-template-columns:1fr}
-      .map-panel{min-height:390px}
+  @media (max-width: 720px) {
+    .mode-switch {
+      grid-template-columns: repeat(2, 1fr);
     }
+  }
 
-    @media(max-width:720px){
-      .topbar{height:68px}
-      .container{width:92%}
-      .brand{min-width:0}
-      .brand-logo{width:48px;height:48px;border-radius:10px}
-      .brand-name{font-size:15px}
-      .menu-toggle{display:block}
-      .nav-links{display:none;position:absolute;top:67px;right:4%;left:4%;background:#0b2035;border:1px solid var(--line);border-radius:14px;padding:12px;flex-direction:column;align-items:stretch;gap:3px;box-shadow:var(--shadow)}
-      .nav-links.open{display:flex}
-      .nav-links a{padding:10px 12px}
-      .nav-actions .btn{padding:8px 12px;font-size:12px}
-      .language{display:none}
-      .hero{min-height:350px}
-      .hero-content{padding:28px 0}
-      .hero p{font-size:13px}
-      .search-box{border-radius:18px;display:grid;grid-template-columns:1fr 1fr;padding:9px}
-      .search-box input{grid-column:1/-1;border-bottom:1px solid #e6edf1;padding:12px}
-      .search-box select{max-width:none;width:100%;font-size:12px}
-      .search-box button{grid-column:1/-1;width:100%}
-      .trust-pill{font-size:11px;padding:6px 10px}
-      .section{padding:20px 0}
-      .categories{grid-template-columns:repeat(2,1fr);gap:9px}
-      .category{height:100px}
-      .listing-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-      .property-image{height:130px}
-      .property-info{padding:9px}
-      .price{font-size:16px}
-      .property-title{font-size:12px}
-      .features{gap:6px;font-size:10px}
-      .details-btn{padding:6px 9px}
-      #map{min-height:300px}
-      .stats-grid{grid-template-columns:repeat(2,1fr)}
-      .stat:nth-child(2){border-left:0}
-      .footer-inner{justify-content:center;text-align:center}
-      .footer-links{justify-content:center}
-    }
+  .mode-btn {
+    background: var(--card);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 10px 10px;
+    border-radius: 11px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+  }
 
-    @media(max-width:390px){
-      .nav-actions .btn{font-size:0;padding:9px 12px}
-      .nav-actions .btn:after{content:"دخول";font-size:12px}
-      .listing-grid{grid-template-columns:1fr}
-      .property-image{height:185px}
+  .mode-btn.active {
+    background: rgba(20, 184, 166, 0.16);
+    color: var(--cyan);
+    border-color: var(--cyan);
+  }
+
+  .cat-tabs, .prod-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+
+  .cat-btn {
+    background: var(--card);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 7px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .cat-btn.active {
+    background: var(--cyan);
+    color: #062536;
+    border-color: var(--cyan);
+  }
+
+  .prod-btn {
+    background: var(--card-inner);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 13px;
+    border-radius: 20px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-size: 0.85rem;
+    transition: 0.2s;
+  }
+
+  .prod-btn.active {
+    background: var(--teal);
+    color: #032622;
+    font-weight: 700;
+    border-color: var(--teal);
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 12px;
+  }
+
+  .sec-title {
+    font-size: 0.92rem;
+    color: var(--cyan);
+    font-weight: 700;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .badge {
+    font-size: 0.76rem;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--card-inner);
+    color: var(--gold);
+    border: 1px solid var(--border);
+  }
+
+  .inputs-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .node-box {
+    background: var(--card-inner);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-align: center;
+    min-width: 112px;
+  }
+
+  .node-icon {
+    font-size: 1.45rem;
+    display: block;
+  }
+
+  .node-qty {
+    color: var(--cyan);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  .node-name {
+    font-size: 0.84rem;
+    margin: 2px 0;
+  }
+
+  .node-price-input {
+    width: 82px;
+    background: #070d19;
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-align: center;
+    border-radius: 6px;
+    padding: 4px;
+    font-size: 0.82rem;
+    margin-top: 4px;
+  }
+
+  .flow-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+    gap: 8px;
+  }
+
+  .arrow {
+    color: var(--teal);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .main-node {
+    background: rgba(20, 184, 166, 0.12);
+    border: 2px solid var(--teal);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: center;
+    flex: 1;
+  }
+
+  .side-node {
+    background: var(--card-inner);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    text-align: center;
+    flex: 1;
+  }
+
+  .sub-text {
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  .usages-section {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .usages-title {
+    font-size: 0.84rem;
+    color: var(--teal);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .usages-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .usage-chip {
+    background: var(--card-inner);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 0.82rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text);
+  }
+
+  .usage-chip.clickable {
+    cursor: pointer;
+    border-color: rgba(56, 189, 248, 0.45);
+  }
+
+  .usage-chip.clickable:hover {
+    border-color: var(--cyan);
+    background: rgba(56, 189, 248, 0.12);
+  }
+
+  .usage-badge {
+    background: rgba(20, 184, 166, 0.2);
+    color: var(--teal);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .grid-worker-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    align-items: end;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr auto;
+    gap: 8px;
+    align-items: end;
+  }
+
+  .grid-4-reloc {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr 1fr;
+    gap: 8px;
+    align-items: end;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    align-items: end;
+  }
+
+  .grid-3-usage {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr auto;
+    gap: 8px;
+    align-items: end;
+  }
+
+  @media (max-width: 650px) {
+    .grid-2, .grid-4, .grid-4-reloc, .grid-3, .grid-3-usage, .grid-worker-metrics {
+      grid-template-columns: 1fr 1fr;
     }
-  </style>
+    .span-full {
+      grid-column: 1 / -1;
+    }
+  }
+
+  label {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card-inner);
+    color: var(--text);
+    font-size: 0.9rem;
+    outline: none;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--cyan);
+  }
+
+  .signed-input-group {
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .signed-input-group input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sign-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .sign-btn {
+    padding: 0 8px;
+    height: 18px;
+    line-height: 1;
+    font-size: 0.78rem;
+    font-weight: 800;
+    border-radius: 5px;
+    background: #18263e;
+    color: var(--text);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sign-btn.plus:hover {
+    border-color: var(--profit);
+    color: var(--profit);
+  }
+
+  .sign-btn.minus:hover {
+    border-color: var(--loss);
+    color: var(--loss);
+  }
+
+  .custom-name-wrap {
+    margin-top: 6px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-box {
+    background: var(--card-inner);
+    border: 1px solid var(--border);
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  .stat-box span {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  .stat-box strong {
+    display: block;
+    font-size: 1.02rem;
+    margin-top: 3px;
+  }
+
+  .pos { color: var(--profit); }
+  .neg { color: var(--loss); }
+  .warn { color: var(--warn) !important; font-weight: 700; }
+  .gold { color: var(--gold); }
+
+  .item-card {
+    background: var(--card-inner);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+
+  .worker-card.best-card {
+    border-color: var(--profit);
+    box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.25);
+  }
+
+  .worker-card.rejected-card {
+    border-color: rgba(239, 68, 68, 0.45);
+  }
+
+  .worker-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-right: 6px;
+  }
+
+  .tag-best {
+    background: rgba(34, 197, 94, 0.16);
+    color: var(--profit);
+  }
+
+  .tag-ok {
+    background: rgba(34, 211, 238, 0.14);
+    color: var(--cyan);
+  }
+
+  .tag-no {
+    background: rgba(239, 68, 68, 0.16);
+    color: var(--loss);
+  }
+
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .meta-row strong {
+    color: var(--text);
+  }
+
+  button {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  button:active {
+    opacity: 0.8;
+  }
+
+  .btn-add {
+    background: var(--teal);
+    color: #032622;
+  }
+
+  .btn-push {
+    background: rgba(34, 211, 238, 0.16);
+    color: var(--cyan);
+    border: 1px solid rgba(34, 211, 238, 0.4);
+  }
+
+  .btn-del {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--loss);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    padding: 8px 10px;
+  }
+
+  .btn-reset {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--gold);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+
+  .toolbar {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn-small {
+    flex: 1;
+    min-width: 140px;
+    background: var(--card-inner);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+  }
+
+  .btn-small:hover {
+    color: var(--text);
+    border-color: var(--cyan);
+  }
+
+  .verdict {
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.05rem;
+    border: 1px solid var(--border);
+  }
+
+  .verdict.profit {
+    background: rgba(34, 197, 94, 0.14);
+    border-color: var(--profit);
+    color: var(--profit);
+  }
+
+  .verdict.loss {
+    background: rgba(239, 68, 68, 0.14);
+    border-color: var(--loss);
+    color: var(--loss);
+  }
+
+  .verdict.neutral {
+    background: rgba(148, 163, 184, 0.1);
+    color: var(--muted);
+  }
+
+  .sub-verdict {
+    font-size: 0.82rem;
+    font-weight: 500;
+    margin-top: 4px;
+    color: var(--text);
+  }
+
+  .hidden {
+    display: none;
+  }
+</style>
 </head>
-
 <body>
-
-<header class="topbar">
-  <div class="container nav">
-<a class="brand" href="index.html">
-      <img class="brand-logo" src="data:image/jpeg;base64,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" alt="شعار عقار AQAR">
-      <span class="brand-name">
-        عقار | AQAR
-        <small>AQAR ALGERIA</small>
-      </span>
-    </a>
-
-    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
-
-    <nav class="nav-links" id="navLinks">
-      <a href="https://hosnihicham.github.io/testHTML">الرئيسية</a>
-      <a href="properties.html">العقارات</a>
-      <a href="map.html">الخريطة</a>
-      <a href="listings.html">عقارات مميزة</a>
-      <a href="about.html">حول المنصة</a>
-      <a href="contact.html">اتصل بنا</a>
-    </nav>
-
-    <div class="nav-actions">
-      <a href="login.html" class="btn btn-primary">♙ دخول / حساب</a>
-      <button class="language" aria-label="اللغة">AR 🇩🇿</button>
+<div class="app-shell">
+  <header>
+    <div>
+      <h1>📘 محرك War Era الاقتصادي الموحد</h1>
+      <p>الموسوعة والوحدة • الدفعات والمخزون • التوظيف • مقارنة المناطق وقرار النقل</p>
     </div>
+    <button class="btn-reset" onclick="resetEverything()">🔄 تصفير الكل</button>
+  </header>
 
+  <div class="mode-switch">
+    <button class="mode-btn active" id="tabEngine" onclick="setViewMode('engine')">
+      🏭 الموسوعة وحاسبة الوحدة
+    </button>
+    <button class="mode-btn" id="tabBatch" onclick="setViewMode('batch')">
+      📊 الدفعات والمخزون والمبيعات
+    </button>
+    <button class="mode-btn" id="tabHire" onclick="setViewMode('hire')">
+      👷 حاسبة توظيف العمال
+    </button>
+    <button class="mode-btn" id="tabReloc" onclick="setViewMode('reloc')">
+      🗺️ مقارنة المناطق وقرار النقل
+    </button>
   </div>
-</header>
 
-<main>
+  <!-- الوضع الأول: الموسوعة + حاسبة جدوى الوحدة -->
+  <div id="viewEngine">
+    <div class="cat-tabs" id="catTabs"></div>
+    <div class="prod-tabs" id="prodTabs"></div>
 
-  <section class="hero">
-    <div class="hero-content">
-
-      <div class="hero-label">AQAR ALGERIA — المنصة العقارية الشاملة</div>
-
-      <h1>كل العقارات والفرص في مكان واحد</h1>
-
-      <p>اكتشف العقارات السكنية والتجارية والصناعية والفلاحية والاستثمارية في الجزائر</p>
-
-      <form class="search-box" id="searchForm">
-
-        <button class="btn btn-primary" type="submit">⌕ بحث</button>
-
-        <select id="typeFilter" aria-label="نوع العقار">
-          <option value="">جميع أنواع العقارات</option>
-          <option>شقة</option>
-          <option>منزل</option>
-          <option>فيلا</option>
-          <option>عمارة</option>
-          <option>محل تجاري</option>
-          <option>مكتب</option>
-          <option>مركز تجاري</option>
-          <option>مستودع</option>
-          <option>مصنع</option>
-          <option>ورشة</option>
-          <option>أرض سكنية</option>
-          <option>أرض تجارية</option>
-          <option>أرض صناعية</option>
-          <option>أرض فلاحية</option>
-          <option>فندق</option>
-          <option>مشروع استثماري</option>
-          <option>أخرى</option>
-        </select>
-
-        <select id="dealFilter" aria-label="نوع العرض">
-          <option value="">بيع أو إيجار</option>
-          <option value="للبيع">للبيع</option>
-          <option value="للإيجار">للإيجار</option>
-          <option value="للاستثمار">للاستثمار</option>
-        </select>
-
-        <input id="searchInput" type="search" placeholder="ابحث عن عقار أو مدينة أو ولاية..." aria-label="كلمة مفتاحية">
-
-      </form>
-
-      <div class="trust-row">
-        <div class="trust-pill"><span>✓</span> إعلانات موثوقة</div>
-        <div class="trust-pill"><span>ϟ</span> بحث سريع</div>
-        <div class="trust-pill"><span>▧</span> خريطة تفاعلية</div>
-        <div class="trust-pill"><span>◉</span> منصة عقارية شاملة</div>
+    <div class="card">
+      <div class="sec-title">
+        <span>1️⃣ مدخلات التصنيع ومسار الإنتاج</span>
+        <button class="btn-push" onclick="pushRecipeToBatch()">➕ إرسال الوصفة لحاسبة الدفعات</button>
       </div>
+      <div class="inputs-row" id="inputsContainer"></div>
 
-    </div>
-  </section>
-
-  <section class="section container" id="categoriesSection">
-
-    <div class="section-head">
-      <h2>استكشف المجالات العقارية</h2>
-      <a class="text-link" href="#listings">جميع العقارات ←</a>
-    </div>
-
-    <div class="categories">
-
-      <a class="category" href="#listings" data-category="سكني" style="background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80')">
-        <span class="cat-icon">⌂</span><strong>عقارات سكنية</strong>
-      </a>
-
-      <a class="category" href="#listings" data-category="تجاري" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80')">
-        <span class="cat-icon">▤</span><strong>عقارات تجارية</strong>
-      </a>
-
-      <a class="category" href="#listings" data-category="صناعي" style="background-image:url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80')">
-        <span class="cat-icon">▣</span><strong>عقارات صناعية</strong>
-      </a>
-
-      <a class="category" href="#listings" data-category="فلاحي" style="background-image:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80')">
-        <span class="cat-icon">♧</span><strong>عقارات فلاحية</strong>
-      </a>
-
-      <a class="category" href="#listings" data-category="سياحي" style="background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80')">
-        <span class="cat-icon">✧</span><strong>عقارات سياحية</strong>
-      </a>
-
-      <a class="category" href="#listings" data-category="استثماري" style="background-image:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=600&q=80')">
-        <span class="cat-icon">▦</span><strong>استثمارات عقارية</strong>
-      </a>
-
-      <a class="category" href="#listings" data-category="أخرى" style="background-image:url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=600&q=80')">
-        <span class="cat-icon">◇</span><strong>أنواع أخرى</strong>
-      </a>
-
-    </div>
-  </section>
-
-  <section class="section container" id="listings">
-
-    <div class="main-grid">
-
-      <div class="listing-area">
-
-        <div class="section-head">
-          <h2>⭐ عقارات وفرص مميزة</h2>
-          <button class="btn btn-ghost" id="showAll">عرض الكل ←</button>
+      <div class="flow-row">
+        <div class="side-node">
+          <span class="node-icon" id="facIcon">🏭</span>
+          <div class="node-name" id="facName">-</div>
+          <div class="sub-text">مكان الإنتاج</div>
         </div>
-
-        <div class="listing-grid" id="listingGrid"></div>
-
-        <div class="empty" id="emptyState">لا توجد نتائج مطابقة لبحثك. جرّب تغيير كلمات البحث.</div>
-
-      </div>
-
-      <aside class="map-panel" id="mapSection">
-        <div class="map-title">
-          <strong>الخريطة العقارية التفاعلية</strong>
-          <span>📍</span>
+        <div class="arrow">⬅️</div>
+        <div class="main-node">
+          <span class="node-icon" id="prodIcon">📦</span>
+          <div class="node-name" id="prodName" style="font-weight:bold;">-</div>
+          <div class="node-qty" id="prodRefPrice">السوق: 0.000</div>
         </div>
-        <div id="map" aria-label="خريطة العقارات في الجزائر"></div>
-      </aside>
-
-    </div>
-
-  </section>
-
-  <section class="section container" id="about">
-    <div class="platform-intro">
-      <h3>عقار AQAR — أكثر من مجرد موقع للإعلانات العقارية</h3>
-      <p>
-        عقار منصة رقمية جزائرية تهدف إلى جمع مختلف أنواع العقارات والفرص العقارية
-        في فضاء واحد، من العقارات السكنية إلى التجارية والصناعية والفلاحية
-        والسياحية والاستثمارية، مع ربط الباحثين عن العقارات بالملاك والوكالات
-        والمهنيين في القطاع العقاري.
-      </p>
-    </div>
-  </section>
-
-  <section class="stats">
-    <div class="container stats-grid">
-
-      <div class="stat">
-        <span class="stat-icon">◉</span>
-        <div><strong>24/7</strong><small>دعم فني متواصل</small></div>
+        <div class="arrow">⬅️</div>
+        <div class="side-node">
+          <span class="node-icon" id="useIcon">🏪</span>
+          <div class="node-name" id="useName">-</div>
+          <div class="sub-text">الوجهة / الاستخدام</div>
+        </div>
       </div>
 
-      <div class="stat">
-        <span class="stat-icon">♟</span>
-        <div><strong>منصة واحدة</strong><small>لجميع المستخدمين</small></div>
+      <div class="usages-section">
+        <div class="usages-title">📌 استعمالات هذه المادة (اضغط على أي منتج للانتقال إلى مساره):</div>
+        <div class="usages-grid" id="usagesList"></div>
       </div>
-
-      <div class="stat">
-        <span class="stat-icon">⌂</span>
-        <div><strong>كل الأنواع</strong><small>مختلف المجالات العقارية</small></div>
-      </div>
-
-      <div class="stat">
-        <span class="stat-icon">♢</span>
-        <div><strong>آمن وموثوق</strong><small>تجربة عقارية أفضل</small></div>
-      </div>
-
-    </div>
-  </section>
-
-</main>
-
-<footer id="contact">
-  <div class="container footer-inner">
-
-    <a class="brand" href="#">
-      <img class="brand-logo" src="logo.jpg" alt="شعار عقار AQAR">
-      <span class="brand-name">
-        عقار | AQAR
-        <small>AQAR ALGERIA</small>
-      </span>
-    </a>
-
-    <div class="footer-links">
-      <a href="#about">حول المنصة</a>
-      <a href="#categoriesSection">الأقسام</a>
-      <a href="#listings">العقارات</a>
-      <a href="#contact">اتصل بنا</a>
-      <a href="#">سياسة الخصوصية</a>
     </div>
 
-    <span>© <span id="year"></span> عقار AQAR الجزائر — جميع الحقوق محفوظة</span>
+    <div class="card">
+      <div class="sec-title">
+        <span>2️⃣ حاسبة جدوى وربح الوحدة اليومية</span>
+        <span style="font-size:0.75rem; color:var(--teal);">💾 محفوظ تلقائياً</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label>سعر بيع الوحدة في السوق</label>
+          <input type="number" inputmode="decimal" step="0.001" id="sellPrice" oninput="updateUnitAndCalc()">
+        </div>
+        <div>
+          <label>تكلفة العمالة / الطاقة للوحدة</label>
+          <input type="number" inputmode="decimal" step="0.001" id="laborCost" oninput="updateUnitAndCalc()">
+        </div>
+        <div>
+          <label>كمية الإنتاج اليومي</label>
+          <input type="number" inputmode="numeric" step="1" id="dailyQty" value="100" oninput="calculateUnit()">
+        </div>
+        <div>
+          <label>ضريبة البيع (%)</label>
+          <input type="number" inputmode="decimal" step="0.5" id="unitTaxRate" value="5" oninput="calculateUnit()">
+        </div>
+      </div>
 
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span>تكلفة تصنيع الوحدة</span>
+          <strong id="resCost">0.000</strong>
+        </div>
+        <div class="stat-box">
+          <span>صافي الربح للوحدة</span>
+          <strong id="resProfit">0.000</strong>
+        </div>
+        <div class="stat-box">
+          <span>الربح اليومي المتوقع</span>
+          <strong id="resDaily">0.000</strong>
+        </div>
+        <div class="stat-box">
+          <span>التوصية التجارية</span>
+          <strong id="resDecision">-</strong>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button class="btn-small" onclick="resetCatalogPrices()">↩️ استعادة أسعار الموسوعة الافتراضية</button>
+      </div>
+    </div>
   </div>
-</footer>
 
-<div class="modal" id="propertyModal" role="dialog" aria-modal="true" aria-label="تفاصيل العقار">
-  <div class="modal-card">
-    <img id="modalImage" src="" alt="صورة العقار">
-    <div class="modal-body">
-      <button class="modal-close" onclick="closeModal()" aria-label="إغلاق">×</button>
-      <h3 id="modalTitle"></h3>
-      <strong id="modalPrice" style="color:#36d0c6"></strong>
-      <p id="modalDescription"></p>
-      <div class="features" id="modalFeatures"></div>
-      <button class="btn btn-primary" onclick="contactAdvertiser()">تواصل مع المعلن</button>
-    </div>
+  <!-- الوضع الثاني: حاسبة المشتريات والاستهلاك والمخزون والمبيعات -->
+  <div id="viewBatch" class="hidden">
+    <section class="card">
+      <div class="sec-title">
+        <span>1. المشتريات والمواد الخام <span class="badge" id="buyTotalBadge">0.000</span></span>
+        <button class="btn-add" onclick="addPurchase()">+ إضافة مادة</button>
+      </div>
+      <div id="purchasesList"></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">
+        <span>2. استهلاك التصنيع <span class="badge" id="craftCostBadge">0.000</span></span>
+        <button class="btn-add" onclick="addUsage()">+ إضافة استهلاك</button>
+      </div>
+      <div class="sub-text" style="margin-bottom:10px;">
+        اختر المادة المشتراة لحساب تكلفة الكمية المستهلكة والمتبقي في المخزون تلقائياً.
+      </div>
+      <div id="usageList"></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">
+        <span>3. مبيعات المنتجات <span class="badge" id="sellTotalBadge">0.000</span></span>
+        <button class="btn-add" onclick="addSale()">+ إضافة مبيعات</button>
+      </div>
+      <div style="margin-bottom:10px; max-width:220px;">
+        <label>نسبة ضريبة البيع / السوق (%)</label>
+        <input type="number" inputmode="decimal" id="batchTaxRate" step="0.1" min="0" value="1" oninput="onBatchTaxInput()">
+      </div>
+      <div id="salesList"></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">4. خلاصة الربح والسيولة والمخزون</div>
+      <div class="stats-grid" style="border-top:none; padding-top:0; margin-top:0;">
+        <div class="stat-box">
+          <span>إجمالي رأس المال المدفوع (المشتريات)</span>
+          <strong id="statTotalBuy">0.000</strong>
+        </div>
+        <div class="stat-box">
+          <span>تكلفة المواد المستهلكة في التصنيع</span>
+          <strong id="statCraftCost">0.000</strong>
+        </div>
+        <div class="stat-box">
+          <span>قيمة المواد المتبقية في المخزون</span>
+          <strong id="statRemainingStock">0.000</strong>
+        </div>
+        <div class="stat-box">
+          <span>صافي إيرادات البيع (بعد الضريبة)</span>
+          <strong id="statNetSales">0.000</strong>
+        </div>
+      </div>
+
+      <div id="verdictBox" class="verdict neutral">أدخل البيانات لحساب النتيجة</div>
+    </section>
+  </div>
+
+  <!-- الوضع الثالث: حاسبة الشركة والعمال -->
+  <div id="viewHire" class="hidden">
+    <section class="card">
+      <div class="sec-title">
+        <span>1️⃣ الشركة</span>
+        <span style="font-size:0.75rem; color:var(--teal);">💾 محفوظ تلقائياً</span>
+      </div>
+      <div>
+        <label>دخل الشركة الحالي</label>
+        <div class="signed-input-group">
+          <input type="text" inputmode="decimal" id="companyIncome" value="4.16" oninput="onCompanyIncomeInput()">
+          <div class="sign-stack">
+            <button type="button" class="sign-btn plus" onclick="setCompanySign('+')" title="موجب">+</button>
+            <button type="button" class="sign-btn minus" onclick="setCompanySign('-')" title="سالب">-</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">
+        <span>2️⃣ العمال المرشحون (مقارنة وقرار قطعي)</span>
+        <button class="btn-add" onclick="addWorker()">+ إضافة عامل</button>
+      </div>
+      <div class="sub-text" style="margin-bottom:10px;">
+        التفاضل يراعي: الدخل + الإنتاج (%) + السعادة + الرمح/المهارة، مع رفض قطعي لأي عامل غير إيجابي الدخل أو الإنتاج.
+      </div>
+      <div id="workersList"></div>
+      <div id="hireVerdict" class="verdict neutral">أضف عاملاً لحساب القرار</div>
+    </section>
+  </div>
+
+  <!-- الوضع الرابع: مقارنة المناطق وقرار النقل -->
+  <div id="viewReloc" class="hidden">
+    <section class="card">
+      <div class="sec-title">
+        <span>1️⃣ بيانات الشركة وتكلفة النقل</span>
+        <button type="button" class="btn-reset" onclick="resetReloc()">تصفير النقل (0)</button>
+      </div>
+      <div class="grid-3">
+        <div>
+          <label>دخل الشركة اليومي الحالي</label>
+          <div class="signed-input-group">
+            <input type="text" inputmode="decimal" id="relocDailyIncome" value="0" oninput="onRelocFixedInput('dailyIncome', this)">
+            <div class="sign-stack">
+              <button type="button" class="sign-btn plus" onclick="setRelocFixedSign('dailyIncome','+')">+</button>
+              <button type="button" class="sign-btn minus" onclick="setRelocFixedSign('dailyIncome','-')">-</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <label>عدد العمال بالشركة</label>
+          <input type="number" inputmode="numeric" id="relocWorkers" value="0" min="0" oninput="onRelocNumInput('workersCount', this.value)">
+        </div>
+        <div>
+          <label>سعر البلوك الواحد</label>
+          <input type="number" inputmode="decimal" step="0.01" id="relocBlockPrice" value="0" min="0" oninput="onRelocNumInput('blockPrice', this.value)">
+        </div>
+        <div>
+          <label>عدد البلوكات للنقل</label>
+          <input type="number" inputmode="decimal" step="1" id="relocMoveBlocks" value="0" min="0" oninput="onRelocNumInput('moveBlocks', this.value)">
+        </div>
+        <div>
+          <label>تأثير السعادة (+/-)</label>
+          <div class="signed-input-group">
+            <input type="text" inputmode="decimal" id="relocHappinessDelta" value="0" oninput="onRelocFixedInput('happinessDelta', this)">
+            <div class="sign-stack">
+              <button type="button" class="sign-btn plus" onclick="setRelocFixedSign('happinessDelta','+')">+</button>
+              <button type="button" class="sign-btn minus" onclick="setRelocFixedSign('happinessDelta','-')">-</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <label>مدة تأثير السعادة (أيام)</label>
+          <input type="number" inputmode="decimal" step="1" id="relocHappinessDays" value="0" min="0" oninput="onRelocNumInput('happinessDays', this.value)">
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">2️⃣ المنطقة الحالية (مرجع البقاء بدون نقل)</div>
+      <div class="grid-3">
+        <div>
+          <label>👤 الراجل (% — أقل أحسن)</label>
+          <input type="number" inputmode="decimal" step="0.1" id="relocCurMan" value="0" oninput="onRelocNumInput('curMan', this.value)">
+        </div>
+        <div>
+          <label>💼 الكرطاب (% — أقل أحسن)</label>
+          <input type="number" inputmode="decimal" step="0.1" id="relocCurBag" value="0" oninput="onRelocNumInput('curBag', this.value)">
+        </div>
+        <div>
+          <label>⛏️ الفأس (% — أعلى أحسن)</label>
+          <div class="signed-input-group">
+            <input type="text" inputmode="decimal" id="relocCurAxe" value="0" oninput="onRelocFixedInput('curAxe', this)">
+            <div class="sign-stack">
+              <button type="button" class="sign-btn plus" onclick="setRelocFixedSign('curAxe','+')">+</button>
+              <button type="button" class="sign-btn minus" onclick="setRelocFixedSign('curAxe','-')">-</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">
+        <span>3️⃣ المناطق المرشحة للنقل</span>
+        <button type="button" class="btn-add" onclick="addRelocCandidate()">+ إضافة منطقة</button>
+      </div>
+      <div id="relocCandidatesList"></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">4️⃣ القرار النهائي للنقل</div>
+      <div id="relocVerdict" class="verdict loss">جاري الحساب...</div>
+    </section>
   </div>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
 <script>
-  // AQAR ALGERIA — بيانات تجريبية للعرض فقط
+const CATALOG_KEY = "warEraUnifiedCatalog_v8";
+const BATCH_KEY = "warEraUnifiedBatch_v8";
+const HIRE_KEY = "warEraUnifiedHire_v8";
+const RELOC_KEY = "warEraUnifiedReloc_v1";
 
-  const properties = [
-    {id:1,type:"فيلا",category:"سكني",deal:"للبيع",price:"45,000,000 دج",title:"فيلا فاخرة في الجزائر العاصمة",city:"الجزائر العاصمة",rooms:6,area:300,lat:36.7538,lng:3.0588,
-     image:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85",
-     description:"فيلا عصرية بتصميم أنيق ومساحات واسعة وحديقة خاصة، في موقع مميز."},
-    {id:2,type:"شقة",category:"سكني",deal:"للإيجار",price:"70,000 دج / شهر",title:"شقة F4 للإيجار في وهران",city:"وهران",rooms:4,area:120,lat:35.6971,lng:-0.6308,
-     image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85",
-     description:"شقة مضيئة ومجهزة، مناسبة للعائلات، قريبة من الخدمات والمواصلات."},
-    {id:3,type:"أرض سكنية",category:"فلاحي",deal:"للبيع",price:"8,500,000 دج",title:"أرض للبناء في البليدة",city:"البليدة",rooms:0,area:500,lat:36.4700,lng:2.8300,
-     image:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85",
-     description:"قطعة أرض مناسبة للبناء في منطقة هادئة مع سهولة الوصول إلى الطريق."},
-    {id:4,type:"محل تجاري",category:"تجاري",deal:"للبيع",price:"16,000,000 دج",title:"محل تجاري بموقع حيوي",city:"قسنطينة",rooms:1,area:85,lat:36.3650,lng:6.6147,
-     image:"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85",
-     description:"محل بواجهة واسعة في شارع تجاري مناسب لمختلف الأنشطة."},
-    {id:5,type:"شقة",category:"سكني",deal:"للبيع",price:"13,500,000 دج",title:"شقة عائلية بإطلالة جميلة",city:"سطيف",rooms:3,area:95,lat:36.1900,lng:5.4100,
-     image:"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85",
-     description:"شقة عملية بتقسيم مريح وتشطيبات جيدة في حي سكني."},
-    {id:6,type:"مكتب",category:"تجاري",deal:"للإيجار",price:"55,000 دج / شهر",title:"مكتب إداري مجهز",city:"تيبازة",rooms:2,area:70,lat:36.5890,lng:2.4480,
-     image:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85",
-     description:"فضاء عمل هادئ ومجهز لاستقبال العملاء والعمل الإداري."},
-    {id:7,type:"مستودع",category:"صناعي",deal:"للإيجار",price:"180,000 دج / شهر",title:"مستودع صناعي بمساحة واسعة",city:"وهران",rooms:0,area:800,lat:35.7100,lng:-0.6200,
-     image:"https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=85",
-     description:"مستودع مناسب للتخزين والنشاط الصناعي والخدمات اللوجستية."},
-    {id:8,type:"فندق",category:"سياحي",deal:"للاستثمار",price:"حسب الاتفاق",title:"فرصة استثمارية في قطاع السياحة",city:"تيبازة",rooms:25,area:1500,lat:36.5890,lng:2.4480,
-     image:"https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85",
-     description:"فرصة عقارية سياحية للاستثمار والتطوير."},
-    {id:9,type:"أرض فلاحية",category:"فلاحي",deal:"للبيع",price:"حسب الاتفاق",title:"أرض فلاحية واسعة",city:"معسكر",rooms:0,area:10000,lat:35.3960,lng:0.1400,
-     image:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85",
-     description:"أرض فلاحية مناسبة للمشاريع الزراعية والاستثمار الفلاحي."},
-    {id:10,type:"مصنع",category:"صناعي",deal:"للبيع",price:"حسب الاتفاق",title:"وحدة صناعية للبيع",city:"سطيف",rooms:0,area:2500,lat:36.1900,lng:5.4100,
-     image:"https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=900&q=85",
-     description:"وحدة صناعية مجهزة مناسبة لمختلف الأنشطة الإنتاجية."},
-    {id:11,type:"مشروع استثماري",category:"استثماري",deal:"للاستثمار",price:"حسب الاتفاق",title:"مشروع عقاري استثماري",city:"الجزائر العاصمة",rooms:0,area:1200,lat:36.7538,lng:3.0588,
-     image:"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85",
-     description:"فرصة للمشاركة في مشروع تطوير عقاري."}
-  ];
+const defaultCatalog = [
+  {
+    id: 'coal', cat: 'raw', name: 'فحم (Coal)', icon: '🪨',
+    price: 0.10, labor: 0.04,
+    factory: { name: 'منجم فحم', icon: '⛏️' },
+    usage: { name: 'الصهر / الذخيرة / البناء', icon: '🏭' },
+    directUses: ['وقود وطاقة للمصانع والأفران'],
+    inputs: [{ name: 'نقاط عمل وطاقة', qty: 1, price: 0.00, icon: '⚡' }]
+  },
+  {
+    id: 'stone', cat: 'raw', name: 'حجر وصخر (Stone)', icon: '🪨',
+    price: 0.10, labor: 0.04,
+    factory: { name: 'مقلع حجارة', icon: '⛰️' },
+    usage: { name: 'إنتاج البلوك ومواد البناء', icon: '🧱' },
+    directUses: [],
+    inputs: [{ name: 'نقاط عمل وطاقة', qty: 1, price: 0.00, icon: '⚡' }]
+  },
+  {
+    id: 'wood', cat: 'raw', name: 'أخشاب (Wood)', icon: '🪵',
+    price: 0.10, labor: 0.04,
+    factory: { name: 'منشرة / غابة', icon: '🌲' },
+    usage: { name: 'البناء والألواح', icon: '🏗️' },
+    directUses: [],
+    inputs: [{ name: 'نقاط عمل وطاقة', qty: 1, price: 0.00, icon: '⚡' }]
+  },
+  {
+    id: 'water', cat: 'raw', name: 'مياه (Water)', icon: '💧',
+    price: 0.09, labor: 0.03,
+    factory: { name: 'محطة مياه / بئر', icon: '🚰' },
+    usage: { name: 'الزراعة والغذاء والبناء', icon: '🌾' },
+    directUses: [],
+    inputs: [{ name: 'نقاط عمل وطاقة', qty: 1, price: 0.00, icon: '⚡' }]
+  },
+  {
+    id: 'oil_barrel', cat: 'raw', name: 'براميل وقود (Fuel/Oil)', icon: '🛢️',
+    price: 0.16, labor: 0.06,
+    factory: { name: 'حقل نفط / مصفاة', icon: '⛽' },
+    usage: { name: 'الصناعات الثقيلة والسوق', icon: '🏭' },
+    directUses: ['إمداد الوقود والبيع في السوق'],
+    inputs: [{ name: 'نقاط عمل وطاقة', qty: 1, price: 0.00, icon: '⚡' }]
+  },
+  {
+    id: 'lead', cat: 'raw', name: 'مادة الرصاص (Lead)', icon: '🔩',
+    price: 0.09, labor: 0.03,
+    factory: { name: 'منجم / مصهر رصاص', icon: '⛏️' },
+    usage: { name: 'تصنيع كافة أنواع الذخيرة', icon: '🧨' },
+    directUses: [],
+    inputs: [{ name: 'فحم', qty: 0.2, price: 0.10, icon: '🪨' }]
+  },
+  {
+    id: 'scrap', cat: 'raw', name: 'خردة ومواد تصنيع (Craft)', icon: '⚙️',
+    price: 0.25, labor: 0.08,
+    factory: { name: 'ورشة تفكيك / تعدين', icon: '🔧' },
+    usage: { name: 'صناعة الأسلحة والعتاد', icon: '🛡️' },
+    directUses: ['تطوير وصيانة المعدات'],
+    inputs: [
+      { name: 'فحم', qty: 0.5, price: 0.10, icon: '🪨' },
+      { name: 'معدن / رصاص', qty: 1, price: 0.09, icon: '🔩' }
+    ]
+  },
+  {
+    id: 'ammo_light', cat: 'ammo', name: 'ذخيرة خفيفة (Light Ammo)', icon: '🔸',
+    price: 0.20, labor: 0.05,
+    factory: { name: 'مصنع ذخيرة', icon: '🏭' },
+    usage: { name: 'المعارك الخفيفة / السوق', icon: '🔫' },
+    directUses: ['إطلاق النار في المعارك الخفيفة'],
+    inputs: [
+      { name: 'مادة الرصاص', qty: 1, price: 0.09, icon: '🔩' },
+      { name: 'فحم', qty: 0.2, price: 0.10, icon: '🪨' }
+    ]
+  },
+  {
+    id: 'ammo_med', cat: 'ammo', name: 'ذخيرة متوسطة (Medium Ammo)', icon: '🔶',
+    price: 0.81, labor: 0.18,
+    factory: { name: 'مصنع ذخيرة متقدم', icon: '🏭' },
+    usage: { name: 'المعارك المتوسطة / السوق', icon: '🪖' },
+    directUses: ['إطلاق النار في المعارك المتوسطة'],
+    inputs: [
+      { name: 'مادة الرصاص', qty: 4, price: 0.09, icon: '🔩' },
+      { name: 'فحم', qty: 1, price: 0.10, icon: '🪨' }
+    ]
+  },
+  {
+    id: 'ammo_heavy', cat: 'ammo', name: 'ذخيرة ثقيلة (Heavy Ammo)', icon: '🚀',
+    price: 3.05, labor: 0.60,
+    factory: { name: 'ترسانة حربية', icon: '🎖️' },
+    usage: { name: 'المعارك الكبرى / السوق', icon: '💥' },
+    directUses: ['إطلاق النار في المعارك الكبرى وزيادة الضرر'],
+    inputs: [
+      { name: 'مادة الرصاص', qty: 12, price: 0.09, icon: '🔩' },
+      { name: 'فحم', qty: 4, price: 0.10, icon: '🪨' },
+      { name: 'خردة تصنيع', qty: 1, price: 0.25, icon: '⚙️' }
+    ]
+  },
+  {
+    id: 'grain', cat: 'food', name: 'حبوب / علف (Grain)', icon: '🌾',
+    price: 0.07, labor: 0.02,
+    factory: { name: 'مزرعة حبوب', icon: '🚜' },
+    usage: { name: 'المخابز وتربية الماشية', icon: '🥖' },
+    directUses: [],
+    inputs: [{ name: 'مياه', qty: 0.3, price: 0.09, icon: '💧' }]
+  },
+  {
+    id: 'bread', cat: 'food', name: 'خبز (Bread)', icon: '🥖',
+    price: 1.40, labor: 0.35,
+    factory: { name: 'مخبز', icon: '🏪' },
+    usage: { name: 'استعادة الجوع للقتال', icon: '🍽️' },
+    directUses: ['رفع مؤشر الجوع واستعادة النشاط'],
+    inputs: [
+      { name: 'حبوب', qty: 8, price: 0.07, icon: '🌾' },
+      { name: 'مياه', qty: 2, price: 0.09, icon: '💧' }
+    ]
+  },
+  {
+    id: 'cattle', cat: 'food', name: 'ماشية / أبقار (Livestock)', icon: '🐄',
+    price: 1.52, labor: 0.40,
+    factory: { name: 'مزرعة مواشي', icon: '🏡' },
+    usage: { name: 'إنتاج اللحوم / السوق', icon: '🥩' },
+    directUses: [],
+    inputs: [
+      { name: 'حبوب وعلف', qty: 10, price: 0.07, icon: '🌾' },
+      { name: 'مياه', qty: 3, price: 0.09, icon: '💧' }
+    ]
+  },
+  {
+    id: 'meat', cat: 'food', name: 'شرائح لحم (Steak/Meat)', icon: '🥩',
+    price: 3.04, labor: 0.70,
+    factory: { name: 'مسلخ / مصنع لحوم', icon: '🔪' },
+    usage: { name: 'طاقة عالية للمعارك', icon: '💪' },
+    directUses: ['استعادة الجوع والجاهزية للقتال'],
+    inputs: [{ name: 'ماشية', qty: 1, price: 1.52, icon: '🐄' }]
+  },
+  {
+    id: 'fish', cat: 'food', name: 'أسماك (Fish)', icon: '🐟',
+    price: 3.97, labor: 1.10,
+    factory: { name: 'ميناء صيد', icon: '⛵' },
+    usage: { name: 'غذاء متقدم / وجبات السلمون', icon: '🍣' },
+    directUses: ['استعادة الجوع والجاهزية للقتال'],
+    inputs: [{ name: 'نقاط عمل وطاقة', qty: 1, price: 0.00, icon: '⚡' }]
+  },
+  {
+    id: 'salmon', cat: 'food', name: 'وجبة فاخرة (Premium Fish)', icon: '🍣',
+    price: 7.74, labor: 1.50,
+    factory: { name: 'مطبخ / مصنع أغذية', icon: '👨‍🍳' },
+    usage: { name: 'أعلى استعادة للجوع', icon: '🔥' },
+    directUses: ['أعلى استعادة لمؤشر الجوع والنشاط'],
+    inputs: [
+      { name: 'أسماك', qty: 1, price: 3.97, icon: '🐟' },
+      { name: 'حبوب', qty: 5, price: 0.07, icon: '🌾' }
+    ]
+  },
+  {
+    id: 'boards', cat: 'build', name: 'ألواح وأوراق بناء (Panels)', icon: '📄',
+    price: 0.20, labor: 0.05,
+    factory: { name: 'ورشة نجارة وتجهيز', icon: '🪚' },
+    usage: { name: 'تشييد الشركات والمباني', icon: '🏢' },
+    directUses: ['بناء وتطوير الشركات والمرافق'],
+    inputs: [{ name: 'أخشاب', qty: 1, price: 0.10, icon: '🪵' }]
+  },
+  {
+    id: 'steel', cat: 'build', name: 'عوارض فولاذية (Steel Beams)', icon: '🏗️',
+    price: 1.69, labor: 0.45,
+    factory: { name: 'مصنع صلب ومعادن', icon: '🔥' },
+    usage: { name: 'بناء المصانع المتقدمة', icon: '🏭' },
+    directUses: ['بناء وتطوير الشركات المتقدمة'],
+    inputs: [
+      { name: 'معدن / رصاص', qty: 6, price: 0.09, icon: '🔩' },
+      { name: 'فحم', qty: 4, price: 0.10, icon: '🪨' }
+    ]
+  },
+  {
+    id: 'concrete', cat: 'build', name: 'بلوك إسمنتي (Concrete Block)', icon: '🧱',
+    price: 1.70, labor: 0.45,
+    factory: { name: 'مصنع إسمنت وبلوك', icon: '🏗️' },
+    usage: { name: 'بناء الشركات الجديدة (200 بلوك)', icon: '🏢' },
+    directUses: ['تأسيس شركات جديدة في اللعبة'],
+    inputs: [
+      { name: 'حجر وصخر', qty: 6, price: 0.10, icon: '🪨' },
+      { name: 'مياه', qty: 3, price: 0.09, icon: '💧' },
+      { name: 'فحم', qty: 2, price: 0.10, icon: '🪨' }
+    ]
+  },
+  {
+    id: 'herbs', cat: 'buffs', name: 'أعشاب طبية (Herbs)', icon: '🌿',
+    price: 0.10, labor: 0.04,
+    factory: { name: 'مزرعة أعشاب', icon: '🌱' },
+    usage: { name: 'تصنيع الأدوية والكبسولات', icon: '💊' },
+    directUses: [],
+    inputs: [{ name: 'مياه', qty: 0.3, price: 0.09, icon: '💧' }]
+  },
+  {
+    id: 'med_pill', cat: 'buffs', name: 'كبسولة علاج / طاقة (Med Pill)', icon: '💊',
+    price: 34.88, labor: 6.00,
+    factory: { name: 'مختبر أدوية', icon: '🧪' },
+    usage: { name: 'استعادة الصحة والطاقة فوراً', icon: '❤️' },
+    directUses: ['رفع الصحة والطاقة أثناء أو بعد المعارك'],
+    inputs: [
+      { name: 'أعشاب طبية', qty: 150, price: 0.10, icon: '🌿' },
+      { name: 'مياه', qty: 50, price: 0.09, icon: '💧' }
+    ]
+  },
+  {
+    id: 'case_green', cat: 'buffs', name: 'صندوق إمداد عسكري (Military Case)', icon: '🧰',
+    price: 3.90, labor: 0.80,
+    factory: { name: 'مكافآت / تجميع عتاد', icon: '🎁' },
+    usage: { name: 'الحصول على معدات وذخيرة', icon: '🪖' },
+    directUses: ['فتح الصندوق للحصول على معدات عشوائية'],
+    inputs: [{ name: 'خردة تصنيع', qty: 8, price: 0.25, icon: '⚙️' }]
+  },
+  {
+    id: 'case_white', cat: 'buffs', name: 'صندوق نخبوي (Elite Case)', icon: '💼',
+    price: 26.19, labor: 4.00,
+    factory: { name: 'مكافآت المعارك / السوق', icon: '🏆' },
+    usage: { name: 'معدات نادرة وعالية المستوى', icon: '💎' },
+    directUses: ['فتح الصندوق للحصول على عتاد عالي الجودة'],
+    inputs: [{ name: 'خردة تصنيع', qty: 60, price: 0.25, icon: '⚙️' }]
+  }
+];
 
-  const grid = document.getElementById("listingGrid");
-  const empty = document.getElementById("emptyState");
-  const favorites = new Set();
-  let currentProperty = null;
+const categories = [
+  { id: 'all', name: '🌐 الكل (23)' },
+  { id: 'raw', name: '⛏️ خام وتعدين' },
+  { id: 'ammo', name: '🧨 ذخيرة' },
+  { id: 'food', name: '🥖 غذاء' },
+  { id: 'build', name: '🧱 بناء' },
+  { id: 'buffs', name: '💊 طب وصناديق' }
+];
 
-  // عرض الإعلانات
-  function renderListings(items = properties) {
-    grid.innerHTML = "";
-    empty.style.display = items.length ? "none" : "block";
+const defaultBatch = {
+  purchases: [
+    { id: 1, catalogId: "scrap", name: "خردة ومواد تصنيع (Craft)", qty: 480, price: 0.254 },
+    { id: 2, catalogId: "steel", name: "عوارض فولاذية (Steel Beams)", qty: 44, price: 1.804 }
+  ],
+  usages: [
+    { id: 101, purchaseId: 1, usedQty: 477 },
+    { id: 102, purchaseId: 2, usedQty: 16 }
+  ],
+  sales: [
+    { id: 201, catalogId: "__custom__", name: "أحذية متطورة", qty: 1, price: 13.5 },
+    { id: 202, catalogId: "__custom__", name: "دبابة", qty: 1, price: 149.493 }
+  ],
+  taxRate: 1
+};
 
-    items.forEach(p => {
-      const card = document.createElement("article");
-      card.className = "property-card";
-      const roomsText = p.rooms > 0 ? p.rooms + " غرف" : "—";
+const defaultHire = {
+  companyIncomeRaw: "4.16",
+  workers: [
+    { id: 1, name: "عامل 1", incomeRaw: "1.26", prodRaw: "28", happinessRaw: "64", spearRaw: "7" },
+    { id: 2, name: "عامل 2", incomeRaw: "-0.45", prodRaw: "12", happinessRaw: "54", spearRaw: "4" }
+  ]
+};
 
-      card.innerHTML = `
-        <div class="property-image">
-          <img src="${p.image}" alt="${p.title}" loading="lazy">
-          <span class="tag ${p.deal === "للبيع" ? "sale" : "rent"}">${p.deal}</span>
-          <button class="favorite ${favorites.has(p.id) ? "saved" : ""}" aria-label="إضافة للمفضلة" onclick="toggleFavorite(${p.id},this)">
-            ${favorites.has(p.id) ? "♥" : "♡"}
-          </button>
-        </div>
-        <div class="property-info">
-          <p class="price">${p.price}</p>
-          <div class="property-title">${p.title}</div>
-          <span class="property-type">${p.category}</span>
-          <div class="features">
-            <span>▣ ${roomsText}</span>
-            <span>▱ ${p.area} م²</span>
-            <span>⌖ ${p.type}</span>
-          </div>
-          <div class="property-foot">
-            <span class="location">📍 ${p.city}</span>
-            <button class="details-btn" onclick="showDetails(${p.id})">تفاصيل أكثر ←</button>
-          </div>
+const defaultReloc = {
+  dailyIncome: "0",
+  workersCount: 0,
+  blockPrice: 0,
+  moveBlocks: 0,
+  happinessDelta: "0",
+  happinessDays: 0,
+  curMan: 0,
+  curBag: 0,
+  curAxe: "0",
+  candidates: [
+    { id: 1, name: "منطقة 1", man: 0, bag: 0, axe: "0" }
+  ]
+};
+
+let catalog = JSON.parse(localStorage.getItem(CATALOG_KEY)) || JSON.parse(JSON.stringify(defaultCatalog));
+let batchState = JSON.parse(localStorage.getItem(BATCH_KEY)) || JSON.parse(JSON.stringify(defaultBatch));
+let hireState = JSON.parse(localStorage.getItem(HIRE_KEY)) || JSON.parse(JSON.stringify(defaultHire));
+let relocState = JSON.parse(localStorage.getItem(RELOC_KEY)) || JSON.parse(JSON.stringify(defaultReloc));
+let activeCat = 'all';
+let activeProdId = catalog[0].id;
+
+function sanitizeSignedNumberInput(raw) {
+  let s = String(raw ?? "").replace(/[^\d.\-−–—]/g, "").replace(/[−–—]/g, "-");
+  const isNeg = s.startsWith("-");
+  s = s.replace(/-/g, "");
+  const parts = s.split(".");
+  const cleanNum = parts.length > 1 ? parts[0] + "." + parts.slice(1).join("") : parts[0];
+  return (isNeg ? "-" : "") + cleanNum;
+}
+
+function applySignToRaw(raw, sign) {
+  const clean = sanitizeSignedNumberInput(raw).replace(/^-/, "");
+  if (sign === "-") return "-" + clean;
+  return clean;
+}
+
+function parseSignedNumber(raw) {
+  const clean = sanitizeSignedNumberInput(raw);
+  if (!clean || clean === "-" || clean === "." || clean === "-.") return 0;
+  const n = parseFloat(clean);
+  return Number.isNaN(n) ? 0 : n;
+}
+
+function fmt(num) {
+  return Number(num || 0).toFixed(3);
+}
+
+function fmt2(num) {
+  return Number(num || 0).toFixed(2);
+}
+
+function escapeAttr(str) {
+  return String(str ?? "").replace(/"/g, "&quot;");
+}
+
+function setViewMode(mode) {
+  document.getElementById('viewEngine').classList.toggle('hidden', mode !== 'engine');
+  document.getElementById('viewBatch').classList.toggle('hidden', mode !== 'batch');
+  document.getElementById('viewHire').classList.toggle('hidden', mode !== 'hire');
+  document.getElementById('viewReloc').classList.toggle('hidden', mode !== 'reloc');
+
+  document.getElementById('tabEngine').classList.toggle('active', mode === 'engine');
+  document.getElementById('tabBatch').classList.toggle('active', mode === 'batch');
+  document.getElementById('tabHire').classList.toggle('active', mode === 'hire');
+  document.getElementById('tabReloc').classList.toggle('active', mode === 'reloc');
+
+  if (mode === 'batch') renderBatch();
+  if (mode === 'hire') renderHire();
+  if (mode === 'reloc') renderReloc();
+}
+
+function saveCatalog() {
+  localStorage.setItem(CATALOG_KEY, JSON.stringify(catalog));
+}
+
+function saveBatch() {
+  localStorage.setItem(BATCH_KEY, JSON.stringify(batchState));
+}
+
+function saveHire() {
+  localStorage.setItem(HIRE_KEY, JSON.stringify(hireState));
+}
+
+function saveReloc() {
+  localStorage.setItem(RELOC_KEY, JSON.stringify(relocState));
+}
+
+function resetCatalogPrices() {
+  if (confirm("هل تريد استعادة جميع أسعار الموسوعة الافتراضية؟")) {
+    catalog = JSON.parse(JSON.stringify(defaultCatalog));
+    saveCatalog();
+    renderEngine();
+  }
+}
+
+function resetEverything() {
+  if (confirm("هل تريد تصفير جميع بيانات الموسوعة وحاسبة الدفعات والتوظيف والنقل إلى القيم الافتراضية؟")) {
+    localStorage.removeItem(CATALOG_KEY);
+    localStorage.removeItem(BATCH_KEY);
+    localStorage.removeItem(HIRE_KEY);
+    localStorage.removeItem(RELOC_KEY);
+    catalog = JSON.parse(JSON.stringify(defaultCatalog));
+    batchState = JSON.parse(JSON.stringify(defaultBatch));
+    hireState = JSON.parse(JSON.stringify(defaultHire));
+    relocState = JSON.parse(JSON.stringify(defaultReloc));
+    document.getElementById("batchTaxRate").value = batchState.taxRate;
+    renderEngine();
+    renderBatch();
+    renderHire();
+    renderReloc();
+  }
+}
+
+/* ---------- 1. قسم الموسوعة وحاسبة الوحدة ---------- */
+function renderCatTabs() {
+  const el = document.getElementById('catTabs');
+  el.innerHTML = categories.map(c => `
+    <button class="cat-btn ${c.id === activeCat ? 'active' : ''}" onclick="setCat('${c.id}')">
+      ${c.name}
+    </button>
+  `).join('');
+}
+
+function setCat(catId) {
+  activeCat = catId;
+  const filtered = activeCat === 'all' ? catalog : catalog.filter(p => p.cat === activeCat);
+  if (!filtered.some(p => p.id === activeProdId) && filtered.length > 0) {
+    activeProdId = filtered[0].id;
+  }
+  renderEngine();
+}
+
+function renderProdTabs() {
+  const filtered = activeCat === 'all' ? catalog : catalog.filter(p => p.cat === activeCat);
+  const el = document.getElementById('prodTabs');
+  el.innerHTML = filtered.map(p => `
+    <button class="prod-btn ${p.id === activeProdId ? 'active' : ''}" onclick="setProd('${p.id}')">
+      ${p.icon} ${p.name.split('(')[0].trim()}
+    </button>
+  `).join('');
+}
+
+function setProd(id) {
+  activeProdId = id;
+  renderEngine();
+}
+
+function jumpToProduct(id) {
+  activeProdId = id;
+  const target = catalog.find(p => p.id === id);
+  if (target && activeCat !== 'all' && activeCat !== target.cat) {
+    activeCat = 'all';
+  }
+  renderEngine();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function getUsagesForProduct(prod) {
+  const shortName = prod.name.split('(')[0].trim();
+  const results = [];
+
+  catalog.forEach(item => {
+    if (item.id === prod.id) return;
+    const match = item.inputs.find(inp => {
+      const inpClean = inp.name.trim();
+      return inpClean.includes(shortName) ||
+             shortName.includes(inpClean) ||
+             (prod.id === 'coal' && inpClean.includes('فحم')) ||
+             (prod.id === 'lead' && (inpClean.includes('رصاص') || inpClean.includes('معدن'))) ||
+             (prod.id === 'stone' && inpClean.includes('حجر')) ||
+             (prod.id === 'wood' && inpClean.includes('أخشاب')) ||
+             (prod.id === 'water' && inpClean.includes('مياه')) ||
+             (prod.id === 'grain' && inpClean.includes('حبوب')) ||
+             (prod.id === 'cattle' && inpClean.includes('ماشية')) ||
+             (prod.id === 'fish' && inpClean.includes('أسماك')) ||
+             (prod.id === 'herbs' && inpClean.includes('أعشاب')) ||
+             (prod.id === 'scrap' && inpClean.includes('خردة'));
+    });
+
+    if (match) {
+      results.push({
+        type: 'product',
+        targetId: item.id,
+        icon: item.icon,
+        label: item.name.split('(')[0].trim(),
+        qty: match.qty
+      });
+    }
+  });
+
+  if (prod.directUses && prod.directUses.length > 0) {
+    prod.directUses.forEach(u => {
+      results.push({ type: 'direct', icon: '✨', label: u, qty: null });
+    });
+  }
+
+  return results;
+}
+
+function renderUsages(prod) {
+  const listEl = document.getElementById('usagesList');
+  const usages = getUsagesForProduct(prod);
+
+  if (usages.length === 0) {
+    listEl.innerHTML = `<span class="sub-text">لا توجد استعمالات تصنيعية أخرى مسجلة بعد؛ يُستخدم أساساً للتداول في السوق.</span>`;
+    return;
+  }
+
+  listEl.innerHTML = usages.map(u => {
+    if (u.type === 'product') {
+      return `
+        <div class="usage-chip clickable" onclick="jumpToProduct('${u.targetId}')">
+          <span>${u.icon}</span>
+          <span>${u.label}</span>
+          <span class="usage-badge">${u.qty}x</span>
         </div>
       `;
-      grid.appendChild(card);
+    }
+    return `<div class="usage-chip"><span>${u.icon}</span><span>${u.label}</span></div>`;
+  }).join('');
+}
+
+function renderEngineDetails() {
+  const prod = catalog.find(p => p.id === activeProdId);
+  if (!prod) return;
+
+  document.getElementById('facIcon').textContent = prod.factory.icon;
+  document.getElementById('facName').textContent = prod.factory.name;
+  document.getElementById('prodIcon').textContent = prod.icon;
+  document.getElementById('prodName').textContent = prod.name;
+  document.getElementById('prodRefPrice').textContent = `السوق: ${fmt(prod.price)}`;
+  document.getElementById('useIcon').textContent = prod.usage.icon;
+  document.getElementById('useName').textContent = prod.usage.name;
+
+  document.getElementById('sellPrice').value = prod.price;
+  document.getElementById('laborCost').value = prod.labor;
+
+  const box = document.getElementById('inputsContainer');
+  box.innerHTML = prod.inputs.map((inp, idx) => `
+    <div class="node-box">
+      <span class="node-icon">${inp.icon}</span>
+      <div class="node-qty">${inp.qty}x</div>
+      <div class="node-name">${inp.name}</div>
+      ${inp.price > 0 ? `
+        <input type="number" inputmode="decimal" step="0.001" class="node-price-input"
+               value="${inp.price}"
+               oninput="updateInputPrice(${idx}, this.value)"
+               title="سعر الوحدة الخام">
+      ` : `<div class="sub-text">مورد أساسي</div>`}
+    </div>
+  `).join('');
+
+  renderUsages(prod);
+  calculateUnit();
+}
+
+function updateInputPrice(idx, val) {
+  const prod = catalog.find(p => p.id === activeProdId);
+  prod.inputs[idx].price = parseFloat(val) || 0;
+  saveCatalog();
+  calculateUnit();
+}
+
+function updateUnitAndCalc() {
+  const prod = catalog.find(p => p.id === activeProdId);
+  prod.price = parseFloat(document.getElementById('sellPrice').value) || 0;
+  prod.labor = parseFloat(document.getElementById('laborCost').value) || 0;
+  document.getElementById('prodRefPrice').textContent = `السوق: ${fmt(prod.price)}`;
+  saveCatalog();
+  calculateUnit();
+}
+
+function calculateUnit() {
+  const prod = catalog.find(p => p.id === activeProdId);
+  const sell = prod.price;
+  const labor = prod.labor;
+  const qty = parseFloat(document.getElementById('dailyQty').value) || 0;
+  const tax = parseFloat(document.getElementById('unitTaxRate').value) || 0;
+
+  const matCost = prod.inputs.reduce((s, i) => s + (i.qty * i.price), 0);
+  const unitCost = matCost + labor;
+  const netSell = sell * (1 - tax / 100);
+  const profit = netSell - unitCost;
+  const daily = profit * qty;
+
+  document.getElementById('resCost').textContent = fmt(unitCost);
+
+  const pEl = document.getElementById('resProfit');
+  pEl.textContent = (profit >= 0 ? '+' : '') + fmt(profit);
+  pEl.className = profit >= 0 ? 'pos' : 'neg';
+
+  const dEl = document.getElementById('resDaily');
+  dEl.textContent = (daily >= 0 ? '+' : '') + fmt(daily);
+  dEl.className = daily >= 0 ? 'pos' : 'neg';
+
+  const decEl = document.getElementById('resDecision');
+  if (profit > 0.015) {
+    decEl.textContent = '✅ مربح جداً (اصنع)';
+    decEl.className = 'pos';
+  } else if (profit > 0) {
+    decEl.textContent = '⚖️ ربح بسيط';
+    decEl.className = 'warn';
+  } else {
+    decEl.textContent = '🛑 خاسر (اشترِ جاهز)';
+    decEl.className = 'neg';
+  }
+}
+
+function matchCatalogItemByInputName(inputName) {
+  const clean = inputName.trim();
+  return catalog.find(item => {
+    const shortName = item.name.split('(')[0].trim();
+    return item.name === clean ||
+           shortName === clean ||
+           clean.includes(shortName) ||
+           shortName.includes(clean) ||
+           (item.id === 'coal' && clean.includes('فحم')) ||
+           (item.id === 'lead' && (clean.includes('رصاص') || clean.includes('معدن'))) ||
+           (item.id === 'stone' && clean.includes('حجر')) ||
+           (item.id === 'wood' && clean.includes('أخشاب')) ||
+           (item.id === 'water' && clean.includes('مياه')) ||
+           (item.id === 'grain' && clean.includes('حبوب')) ||
+           (item.id === 'cattle' && clean.includes('ماشية')) ||
+           (item.id === 'fish' && clean.includes('أسماك')) ||
+           (item.id === 'herbs' && clean.includes('أعشاب')) ||
+           (item.id === 'scrap' && clean.includes('خردة'));
+  });
+}
+
+function pushRecipeToBatch() {
+  const prod = catalog.find(p => p.id === activeProdId);
+  if (!prod) return;
+  const batches = Math.max(1, parseFloat(document.getElementById('dailyQty').value) || 1);
+  const baseStamp = Date.now();
+
+  prod.inputs.forEach((inp, idx) => {
+    if (inp.price <= 0) return;
+    const matched = matchCatalogItemByInputName(inp.name);
+    const purchaseId = baseStamp + idx;
+    const totalNeeded = Number((inp.qty * batches).toFixed(4));
+    batchState.purchases.push({
+      id: purchaseId,
+      catalogId: matched ? matched.id : "__custom__",
+      name: matched ? matched.name : inp.name,
+      qty: totalNeeded,
+      price: inp.price
     });
-  }
-
-  // المفضلة
-  function toggleFavorite(id, btn) {
-    if (favorites.has(id)) favorites.delete(id);
-    else favorites.add(id);
-    btn.classList.toggle("saved");
-    btn.textContent = favorites.has(id) ? "♥" : "♡";
-  }
-
-  // تفاصيل العقار
-  function showDetails(id) {
-    const p = properties.find(x => x.id === id);
-    if (!p) return;
-    currentProperty = p;
-    document.getElementById("modalImage").src = p.image;
-    document.getElementById("modalTitle").textContent = p.title;
-    document.getElementById("modalPrice").textContent = p.price;
-    document.getElementById("modalDescription").textContent = p.description;
-    document.getElementById("modalFeatures").textContent = `${p.city} • ${p.category} • ${p.type} • ${p.area} م²`;
-    document.getElementById("propertyModal").classList.add("show");
-  }
-
-  function closeModal() {
-    document.getElementById("propertyModal").classList.remove("show");
-  }
-
-  function contactAdvertiser() {
-    if (!currentProperty) return;
-    alert("هذه واجهة تجريبية.\nسيتم ربط التواصل بصاحب الإعلان في مرحلة تطوير نظام AQAR الخلفي.");
-  }
-
-  // تسجيل الدخول
-  function showLogin() {
-    alert("مرحباً بك في عقار AQAR.\nسيتم ربط تسجيل الدخول وإنشاء الحساب بنظام المصادقة لاحقاً.");
-  }
-
-  // البحث والتصفية
-  function filterListings() {
-    const q = document.getElementById("searchInput").value.trim().toLowerCase();
-    const type = document.getElementById("typeFilter").value;
-    const deal = document.getElementById("dealFilter").value;
-
-    const filtered = properties.filter(p => {
-      const searchable = `${p.title} ${p.city} ${p.type} ${p.category} ${p.description}`.toLowerCase();
-      return (!q || searchable.includes(q)) && (!type || p.type === type) && (!deal || p.deal === deal);
-    });
-
-    renderListings(filtered);
-  }
-
-  document.getElementById("searchForm").addEventListener("submit", e => {
-    e.preventDefault();
-    filterListings();
-    document.getElementById("listings").scrollIntoView({behavior:"smooth"});
-  });
-
-  // عرض الكل
-  document.getElementById("showAll").addEventListener("click", () => {
-    document.getElementById("searchInput").value = "";
-    document.getElementById("typeFilter").value = "";
-    document.getElementById("dealFilter").value = "";
-    renderListings();
-  });
-
-  // تصفية الأقسام
-  document.querySelectorAll(".category").forEach(el => {
-    el.addEventListener("click", () => {
-      const category = el.dataset.category;
-      document.getElementById("searchInput").value = "";
-      document.getElementById("typeFilter").value = "";
-      document.getElementById("dealFilter").value = "";
-      renderListings(category === "أخرى" ? properties : properties.filter(p => p.category === category));
+    batchState.usages.push({
+      id: baseStamp + 50 + idx,
+      purchaseId,
+      usedQty: totalNeeded
     });
   });
 
-  // قائمة الهاتف
-  document.getElementById("menuToggle").addEventListener("click", () => {
-    document.getElementById("navLinks").classList.toggle("open");
+  batchState.sales.push({
+    id: baseStamp + 100,
+    catalogId: prod.id,
+    name: prod.name,
+    qty: batches,
+    price: prod.price
   });
 
-  document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-      document.getElementById("navLinks").classList.remove("open");
-    });
+  saveBatch();
+  setViewMode('batch');
+}
+
+function renderEngine() {
+  renderCatTabs();
+  renderProdTabs();
+  renderEngineDetails();
+}
+
+/* ---------- 2. قسم حاسبة الدفعات والمخزون والمبيعات ---------- */
+function buildCatalogSelectOptions(selectedId) {
+  const opts = catalog.map(item => `
+    <option value="${item.id}" ${item.id === selectedId ? "selected" : ""}>
+      ${item.icon} ${item.name}
+    </option>
+  `).join("");
+  return `
+    ${opts}
+    <option value="__custom__" ${selectedId === "__custom__" ? "selected" : ""}>✏️ مادة / منتج مخصص (كتابة يدوية)</option>
+  `;
+}
+
+function saveBatchAndRender() {
+  saveBatch();
+  renderBatch();
+}
+
+function onBatchTaxInput() {
+  batchState.taxRate = parseFloat(document.getElementById("batchTaxRate").value) || 0;
+  saveBatch();
+  recalculateBatchOnly();
+}
+
+function addPurchase() {
+  const firstItem = catalog[0];
+  batchState.purchases.push({
+    id: Date.now(),
+    catalogId: firstItem ? firstItem.id : "__custom__",
+    name: firstItem ? firstItem.name : "",
+    qty: 1,
+    price: firstItem ? firstItem.price : 0
+  });
+  saveBatchAndRender();
+}
+
+function onPurchaseSelectChange(id, selectedCatalogId) {
+  const item = batchState.purchases.find(p => p.id === id);
+  if (!item) return;
+  item.catalogId = selectedCatalogId;
+  if (selectedCatalogId !== "__custom__") {
+    const catItem = catalog.find(c => c.id === selectedCatalogId);
+    if (catItem) {
+      item.name = catItem.name;
+      item.price = catItem.price;
+    }
+  } else {
+    item.name = "";
+  }
+  saveBatchAndRender();
+}
+
+function updatePurchase(id, field, value) {
+  const item = batchState.purchases.find(p => p.id === id);
+  if (!item) return;
+  item[field] = field === "name" ? value : (parseFloat(value) || 0);
+  saveBatch();
+  recalculateBatchOnly();
+}
+
+function removePurchase(id) {
+  batchState.purchases = batchState.purchases.filter(p => p.id !== id);
+  batchState.usages = batchState.usages.filter(u => u.purchaseId !== id);
+  saveBatchAndRender();
+}
+
+function addUsage() {
+  const defaultPurchaseId = batchState.purchases.length ? batchState.purchases[0].id : null;
+  batchState.usages.push({ id: Date.now(), purchaseId: defaultPurchaseId, usedQty: 0 });
+  saveBatchAndRender();
+}
+
+function updateUsage(id, field, value) {
+  const item = batchState.usages.find(u => u.id === id);
+  if (!item) return;
+  if (field === "purchaseId") {
+    item[field] = Number(value);
+    saveBatchAndRender();
+  } else {
+    item[field] = parseFloat(value) || 0;
+    saveBatch();
+    recalculateBatchOnly();
+  }
+}
+
+function removeUsage(id) {
+  batchState.usages = batchState.usages.filter(u => u.id !== id);
+  saveBatchAndRender();
+}
+
+function addSale() {
+  const defaultSaleItem = catalog.find(c => c.id === "ammo_heavy") || catalog[0];
+  batchState.sales.push({
+    id: Date.now(),
+    catalogId: defaultSaleItem ? defaultSaleItem.id : "__custom__",
+    name: defaultSaleItem ? defaultSaleItem.name : "",
+    qty: 1,
+    price: defaultSaleItem ? defaultSaleItem.price : 0
+  });
+  saveBatchAndRender();
+}
+
+function onSaleSelectChange(id, selectedCatalogId) {
+  const item = batchState.sales.find(s => s.id === id);
+  if (!item) return;
+  item.catalogId = selectedCatalogId;
+  if (selectedCatalogId !== "__custom__") {
+    const catItem = catalog.find(c => c.id === selectedCatalogId);
+    if (catItem) {
+      item.name = catItem.name;
+      item.price = catItem.price;
+    }
+  } else {
+    item.name = "";
+  }
+  saveBatchAndRender();
+}
+
+function updateSale(id, field, value) {
+  const item = batchState.sales.find(s => s.id === id);
+  if (!item) return;
+  item[field] = field === "name" ? value : (parseFloat(value) || 0);
+  saveBatch();
+  recalculateBatchOnly();
+}
+
+function removeSale(id) {
+  batchState.sales = batchState.sales.filter(s => s.id !== id);
+  saveBatchAndRender();
+}
+
+function recalculateBatchOnly() {
+  const usedMap = {};
+  batchState.usages.forEach(u => {
+    if (!u.purchaseId) return;
+    usedMap[u.purchaseId] = (usedMap[u.purchaseId] || 0) + (u.usedQty || 0);
   });
 
-  // إغلاق النافذة
-  document.getElementById("propertyModal").addEventListener("click", e => {
-    if (e.target.id === "propertyModal") closeModal();
+  let totalBuyCost = 0;
+  let remainingStockValue = 0;
+  batchState.purchases.forEach(p => {
+    const lineTotal = p.qty * p.price;
+    totalBuyCost += lineTotal;
+    const totalUsed = usedMap[p.id] || 0;
+    const remaining = p.qty - totalUsed;
+    if (remaining > 0) remainingStockValue += remaining * p.price;
+
+    const nameEl = document.getElementById(`p-name-${p.id}`);
+    const totalEl = document.getElementById(`p-total-${p.id}`);
+    const usedEl = document.getElementById(`p-used-${p.id}`);
+    const remWrapEl = document.getElementById(`p-rem-wrap-${p.id}`);
+    const remEl = document.getElementById(`p-rem-${p.id}`);
+    const warnEl = document.getElementById(`p-warn-${p.id}`);
+
+    if (nameEl) nameEl.textContent = p.name || "غير محددة";
+    if (totalEl) totalEl.textContent = fmt(lineTotal);
+    if (usedEl) usedEl.textContent = totalUsed;
+    if (remEl) remEl.textContent = remaining;
+    if (remWrapEl) remWrapEl.className = remaining < 0 ? "warn" : "";
+    if (warnEl) warnEl.textContent = remaining < 0 ? " (تجاوزت الكمية المشتراة!)" : "";
   });
 
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape") closeModal();
+  let totalCraftCost = 0;
+  batchState.usages.forEach(u => {
+    const linkedPurchase = batchState.purchases.find(p => p.id === u.purchaseId);
+    const unitPrice = linkedPurchase ? linkedPurchase.price : 0;
+    const usageCost = u.usedQty * unitPrice;
+    totalCraftCost += usageCost;
+
+    const unitEl = document.getElementById(`u-unit-${u.id}`);
+    const costEl = document.getElementById(`u-cost-${u.id}`);
+    if (unitEl) unitEl.textContent = fmt(unitPrice);
+    if (costEl) costEl.textContent = fmt(usageCost);
   });
 
-  // السنة الحالية
-  document.getElementById("year").textContent = new Date().getFullYear();
+  let grossSales = 0;
+  batchState.sales.forEach(s => {
+    const saleTotal = s.qty * s.price;
+    grossSales += saleTotal;
 
-  // تشغيل الإعلانات
-  renderListings();
-
-  // الخريطة التفاعلية
-  const map = L.map("map", {scrollWheelZoom:false}).setView([35.9, 3.1], 6);
-
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-  }).addTo(map);
-
-  properties.forEach(p => {
-    const marker = L.circleMarker([p.lat, p.lng], {radius:8,color:"#fff",weight:2,fillColor:"#08aaa5",fillOpacity:1}).addTo(map);
-    marker.bindPopup(`<b>${p.title}</b><br>${p.price}<br>${p.city}`);
+    const nameEl = document.getElementById(`s-name-${s.id}`);
+    const totalEl = document.getElementById(`s-total-${s.id}`);
+    if (nameEl) nameEl.textContent = s.name || "غير محدد";
+    if (totalEl) totalEl.textContent = fmt(saleTotal);
   });
+
+  const taxRate = parseFloat(document.getElementById("batchTaxRate").value) || 0;
+  const netSales = grossSales * (1 - taxRate / 100);
+  const craftProfit = netSales - totalCraftCost;
+  const cashFlowDiff = netSales - totalBuyCost;
+
+  document.getElementById("buyTotalBadge").textContent = fmt(totalBuyCost);
+  document.getElementById("craftCostBadge").textContent = fmt(totalCraftCost);
+  document.getElementById("sellTotalBadge").textContent = fmt(netSales);
+
+  document.getElementById("statTotalBuy").textContent = fmt(totalBuyCost);
+  document.getElementById("statCraftCost").textContent = fmt(totalCraftCost);
+  document.getElementById("statRemainingStock").textContent = fmt(remainingStockValue);
+  document.getElementById("statNetSales").textContent = fmt(netSales);
+
+  const verdictBox = document.getElementById("verdictBox");
+  if (batchState.purchases.length === 0 && batchState.sales.length === 0) {
+    verdictBox.className = "verdict neutral";
+    verdictBox.innerHTML = "أدخل البيانات لحساب النتيجة";
+  } else if (craftProfit > 0) {
+    verdictBox.className = "verdict profit";
+    verdictBox.innerHTML = `
+      صفقة رابحة: +${fmt(craftProfit)}
+      <div class="sub-verdict">
+        صافي السيولة النقدية (بعد خصم كل المشتريات): ${cashFlowDiff >= 0 ? "+" : ""}${fmt(cashFlowDiff)} | قيمة المخزون المتبقي: ${fmt(remainingStockValue)}
+      </div>
+    `;
+  } else if (craftProfit < 0) {
+    verdictBox.className = "verdict loss";
+    verdictBox.innerHTML = `
+      صفقة خاسرة: ${fmt(craftProfit)}
+      <div class="sub-verdict">
+        تكلفة المواد المستهلكة (${fmt(totalCraftCost)}) أعلى من صافي البيع (${fmt(netSales)})
+      </div>
+    `;
+  } else {
+    verdictBox.className = "verdict neutral";
+    verdictBox.innerHTML = "تعادل (لا ربح ولا خسارة: 0.000)";
+  }
+}
+
+function renderBatch() {
+  document.getElementById("batchTaxRate").value = batchState.taxRate ?? 0;
+
+  const purchasesHTML = batchState.purchases.map((p, idx) => {
+    const resolvedCatId = p.catalogId || (catalog.some(c => c.name === p.name) ? catalog.find(c => c.name === p.name).id : "__custom__");
+
+    return `
+      <div class="item-card">
+        <div class="grid-4">
+          <div class="span-full">
+            <label>اختر المادة من المواد المسجلة #${idx + 1}</label>
+            <select onchange="onPurchaseSelectChange(${p.id}, this.value)">
+              ${buildCatalogSelectOptions(resolvedCatId)}
+            </select>
+            ${resolvedCatId === "__custom__" ? `
+              <div class="custom-name-wrap">
+                <input type="text" placeholder="اكتب اسم المادة المخصصة..." value="${p.name}"
+                  oninput="updatePurchase(${p.id}, 'name', this.value)" />
+              </div>
+            ` : ""}
+          </div>
+          <div>
+            <label>الكمية المشتراة</label>
+            <input type="number" inputmode="decimal" step="any" min="0" value="${p.qty}"
+              oninput="updatePurchase(${p.id}, 'qty', this.value)" />
+          </div>
+          <div>
+            <label>سعر الوحدة</label>
+            <input type="number" inputmode="decimal" step="any" min="0" value="${p.price}"
+              oninput="updatePurchase(${p.id}, 'price', this.value)" />
+          </div>
+          <div>
+            <button class="btn-del" onclick="removePurchase(${p.id})">حذف</button>
+          </div>
+        </div>
+        <div class="meta-row">
+          <span>المادة: <strong id="p-name-${p.id}">${p.name || "غير محددة"}</strong></span>
+          <span>إجمالي الشراء: <strong id="p-total-${p.id}">0.000</strong></span>
+          <span>المستهلك: <strong id="p-used-${p.id}">0</strong></span>
+          <span id="p-rem-wrap-${p.id}">
+            المتبقي بالمخزون: <strong id="p-rem-${p.id}">0</strong><span id="p-warn-${p.id}"></span>
+          </span>
+        </div>
+      </div>
+    `;
+  }).join("");
+  document.getElementById("purchasesList").innerHTML = purchasesHTML || `<div class="sub-text">لا توجد مشتريات مضافة.</div>`;
+
+  const usageHTML = batchState.usages.map(u => {
+    const options = batchState.purchases.map(p => `
+      <option value="${p.id}" ${p.id === u.purchaseId ? "selected" : ""}>
+        ${p.name || "مادة بدون اسم"}
+      </option>
+    `).join("");
+
+    return `
+      <div class="item-card">
+        <div class="grid-3-usage">
+          <div class="span-full">
+            <label>اختر المادة من المشتريات</label>
+            <select onchange="updateUsage(${u.id}, 'purchaseId', this.value)">
+              ${options || '<option value="">أضف مادة في المشتريات أولاً</option>'}
+            </select>
+          </div>
+          <div>
+            <label>الكمية المستهلكة</label>
+            <input type="number" inputmode="decimal" step="any" min="0" value="${u.usedQty}"
+              oninput="updateUsage(${u.id}, 'usedQty', this.value)" />
+          </div>
+          <div>
+            <button class="btn-del" onclick="removeUsage(${u.id})">حذف</button>
+          </div>
+        </div>
+        <div class="meta-row">
+          <span>سعر الوحدة المرجعي: <strong id="u-unit-${u.id}">0.000</strong></span>
+          <span>تكلفة هذا الاستهلاك: <strong id="u-cost-${u.id}">0.000</strong></span>
+        </div>
+      </div>
+    `;
+  }).join("");
+  document.getElementById("usageList").innerHTML = usageHTML || `<div class="sub-text">لا يوجد استهلاك مضاف.</div>`;
+
+  const salesHTML = batchState.sales.map((s, idx) => {
+    const resolvedCatId = s.catalogId || (catalog.some(c => c.name === s.name) ? catalog.find(c => c.name === s.name).id : "__custom__");
+
+    return `
+      <div class="item-card">
+        <div class="grid-4">
+          <div class="span-full">
+            <label>اختر المنتج المباع من المواد المسجلة #${idx + 1}</label>
+            <select onchange="onSaleSelectChange(${s.id}, this.value)">
+              ${buildCatalogSelectOptions(resolvedCatId)}
+            </select>
+            ${resolvedCatId === "__custom__" ? `
+              <div class="custom-name-wrap">
+                <input type="text" placeholder="اكتب اسم المنتج المخصص..." value="${s.name}"
+                  oninput="updateSale(${s.id}, 'name', this.value)" />
+              </div>
+            ` : ""}
+          </div>
+          <div>
+            <label>الكمية</label>
+            <input type="number" inputmode="decimal" step="any" min="0" value="${s.qty}"
+              oninput="updateSale(${s.id}, 'qty', this.value)" />
+          </div>
+          <div>
+            <label>سعر البيع</label>
+            <input type="number" inputmode="decimal" step="any" min="0" value="${s.price}"
+              oninput="updateSale(${s.id}, 'price', this.value)" />
+          </div>
+          <div>
+            <button class="btn-del" onclick="removeSale(${s.id})">حذف</button>
+          </div>
+        </div>
+        <div class="meta-row">
+          <span>المنتج: <strong id="s-name-${s.id}">${s.name || "غير محدد"}</strong></span>
+          <span>إجمالي البيع قبل الضريبة: <strong id="s-total-${s.id}">0.000</strong></span>
+        </div>
+      </div>
+    `;
+  }).join("");
+  document.getElementById("salesList").innerHTML = salesHTML || `<div class="sub-text">لا توجد مبيعات مضافة.</div>`;
+
+  recalculateBatchOnly();
+}
+
+/* ---------- 3. قسم حاسبة الشركة والعمال ---------- */
+function evaluateWorker(w, companyIncome) {
+  const income = parseSignedNumber(w.incomeRaw);
+  const prod = parseSignedNumber(w.prodRaw);
+  const happiness = parseSignedNumber(w.happinessRaw);
+  const spear = parseSignedNumber(w.spearRaw);
+
+  const afterIncome = companyIncome + income;
+  const isHireable = income > 0 && prod > 0;
+  const score = (income * 100) + (prod * 1.2) + (happiness * 0.5) + (spear * 3);
+
+  let reason = "";
+  if (income <= 0 && prod <= 0) {
+    reason = "دخل العامل والإنتاج كلاهما غير إيجابي";
+  } else if (income <= 0) {
+    reason = `دخل العامل (${fmt2(income)}) يخفض أو لا يزيد دخل الشركة`;
+  } else if (prod <= 0) {
+    reason = `إنتاج العامل (${fmt2(prod)}%) غير إيجابي`;
+  } else {
+    reason = `يرفع الدخل إلى ${fmt2(afterIncome)} | إنتاج ${fmt2(prod)}% | سعادة ${fmt2(happiness)} | رمح ${fmt2(spear)}`;
+  }
+
+  return { income, prod, happiness, spear, afterIncome, isHireable, score, reason };
+}
+
+function onCompanyIncomeInput() {
+  const el = document.getElementById("companyIncome");
+  const clean = sanitizeSignedNumberInput(el.value);
+  if (el.value !== clean) el.value = clean;
+  hireState.companyIncomeRaw = clean;
+  saveHire();
+  recalculateHireOnly();
+}
+
+function setCompanySign(sign) {
+  const nextRaw = applySignToRaw(hireState.companyIncomeRaw, sign);
+  hireState.companyIncomeRaw = nextRaw;
+  document.getElementById("companyIncome").value = nextRaw;
+  saveHire();
+  recalculateHireOnly();
+}
+
+function addWorker() {
+  const numIndex = hireState.workers.length + 1;
+  hireState.workers.push({
+    id: Date.now(),
+    name: `عامل ${numIndex}`,
+    incomeRaw: "0",
+    prodRaw: "0",
+    happinessRaw: "50",
+    spearRaw: "1"
+  });
+  saveHire();
+  renderHire();
+}
+
+function updateWorker(id, field, value) {
+  const w = hireState.workers.find(x => x.id === id);
+  if (!w) return;
+  if (field === "name") {
+    w.name = value;
+  } else {
+    const clean = sanitizeSignedNumberInput(value);
+    w[field] = clean;
+    const inputEl = document.getElementById(`w-inp-${field}-${id}`);
+    if (inputEl && inputEl.value !== clean) inputEl.value = clean;
+  }
+  saveHire();
+  recalculateHireOnly();
+}
+
+function setWorkerSign(id, field, sign) {
+  const w = hireState.workers.find(x => x.id === id);
+  if (!w) return;
+  const nextRaw = applySignToRaw(w[field], sign);
+  w[field] = nextRaw;
+  const inputEl = document.getElementById(`w-inp-${field}-${id}`);
+  if (inputEl) inputEl.value = nextRaw;
+  saveHire();
+  recalculateHireOnly();
+}
+
+function removeWorker(id) {
+  hireState.workers = hireState.workers.filter(x => x.id !== id);
+  saveHire();
+  renderHire();
+}
+
+function renderSignedField(id, field, labelText, rawValue) {
+  return `
+    <div>
+      <label>${labelText}</label>
+      <div class="signed-input-group">
+        <input type="text" inputmode="decimal" id="w-inp-${field}-${id}" value="${rawValue ?? '0'}"
+          oninput="updateWorker(${id}, '${field}', this.value)" />
+        <div class="sign-stack">
+          <button type="button" class="sign-btn plus" onclick="setWorkerSign(${id}, '${field}', '+')" title="موجب">+</button>
+          <button type="button" class="sign-btn minus" onclick="setWorkerSign(${id}, '${field}', '-')" title="سالب">-</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function recalculateHireOnly() {
+  const companyIncome = parseSignedNumber(hireState.companyIncomeRaw);
+  const evaluated = hireState.workers.map(w => ({
+    worker: w,
+    eval: evaluateWorker(w, companyIncome)
+  }));
+
+  const hireableList = evaluated.filter(item => item.eval.isHireable);
+  let bestId = null;
+  if (hireableList.length > 0) {
+    hireableList.sort((a, b) => b.eval.score - a.eval.score);
+    bestId = hireableList[0].worker.id;
+  }
+
+  evaluated.forEach(({ worker, eval: ev }) => {
+    const cardEl = document.getElementById(`w-card-${worker.id}`);
+    const tagEl = document.getElementById(`w-tag-${worker.id}`);
+    const afterEl = document.getElementById(`w-after-${worker.id}`);
+    const scoreEl = document.getElementById(`w-score-${worker.id}`);
+    const verdictEl = document.getElementById(`w-verdict-${worker.id}`);
+    const reasonEl = document.getElementById(`w-reason-${worker.id}`);
+
+    const isBest = worker.id === bestId;
+
+    if (cardEl) {
+      cardEl.className = `item-card worker-card ${isBest ? "best-card" : (!ev.isHireable ? "rejected-card" : "")}`;
+    }
+    if (tagEl) {
+      if (isBest) {
+        tagEl.className = "worker-tag tag-best";
+        tagEl.textContent = "👑 الأفضل بينهم";
+      } else if (!ev.isHireable) {
+        tagEl.className = "worker-tag tag-no";
+        tagEl.textContent = "🛑 قطعي: لا يُوظَّف";
+      } else {
+        tagEl.className = "worker-tag tag-best";
+        tagEl.textContent = "✅ مؤهل للتوظيف";
+      }
+    }
+    if (afterEl) afterEl.textContent = fmt2(ev.afterIncome);
+    if (scoreEl) scoreEl.textContent = ev.isHireable ? fmt2(ev.score) : "مرفوض";
+    if (verdictEl) {
+      verdictEl.textContent = ev.isHireable ? "✅ نُوظّفه" : "❌ قطعي: لا يُوظَّف";
+      verdictEl.className = ev.isHireable ? "pos" : "neg";
+    }
+    if (reasonEl) reasonEl.textContent = ev.reason;
+  });
+
+  const verdictBox = document.getElementById("hireVerdict");
+  if (hireState.workers.length === 0) {
+    verdictBox.className = "verdict neutral";
+    verdictBox.innerHTML = "أضف عاملاً لحساب القرار";
+  } else if (hireableList.length > 0) {
+    const best = hireableList[0];
+    verdictBox.className = "verdict profit";
+    verdictBox.innerHTML = `
+      ✅ القرار: نُوظّف الأفضل (${best.worker.name || "بدون اسم"})
+      <div class="sub-verdict">
+        دخل ${fmt2(best.eval.income)} | إنتاج ${fmt2(best.eval.prod)}% | سعادة ${fmt2(best.eval.happiness)} | رمح ${fmt2(best.eval.spear)} ← دخل الشركة يصبح ${fmt2(best.eval.afterIncome)}
+      </div>
+    `;
+  } else {
+    verdictBox.className = "verdict loss";
+    verdictBox.innerHTML = `
+      🛑 قرار قطعي: لا يُوظَّف أي عامل من القائمة
+      <div class="sub-verdict">
+        لا يوجد عامل يحقق دخلاً وإنتاجاً إيجابيين في نفس الوقت — دخل الشركة الحالي يبقى ${fmt2(companyIncome)}
+      </div>
+    `;
+  }
+}
+
+function renderHire() {
+  document.getElementById("companyIncome").value = hireState.companyIncomeRaw ?? "4.16";
+
+  const html = hireState.workers.map((w, idx) => `
+    <div class="item-card worker-card" id="w-card-${w.id}">
+      <div class="grid-worker-metrics">
+        <div class="span-full">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; gap:8px;">
+            <label style="margin:0;">اسم العامل #${idx + 1} <span id="w-tag-${w.id}"></span></label>
+            <button class="btn-del" onclick="removeWorker(${w.id})">حذف</button>
+          </div>
+          <input type="text" placeholder="اسم العامل..." value="${w.name}"
+            oninput="updateWorker(${w.id}, 'name', this.value)" />
+        </div>
+        ${renderSignedField(w.id, "incomeRaw", "دخل العامل", w.incomeRaw)}
+        ${renderSignedField(w.id, "prodRaw", "الإنتاج (%)", w.prodRaw)}
+        ${renderSignedField(w.id, "happinessRaw", "السعادة 😊", w.happinessRaw ?? "50")}
+        ${renderSignedField(w.id, "spearRaw", "الرمح / المهارة 🗡️", w.spearRaw ?? "1")}
+        <div class="span-full">
+          <div class="meta-row">
+            <span>دخل الشركة بعده: <strong id="w-after-${w.id}">0.00</strong></span>
+            <span>نقطة التفاضل: <strong id="w-score-${w.id}">0.00</strong></span>
+            <span>الحكم: <strong id="w-verdict-${w.id}">-</strong></span>
+            <span>السبب: <strong id="w-reason-${w.id}">-</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("workersList").innerHTML = html || `<div class="sub-text">لا يوجد عمال مضافون حالياً.</div>`;
+  recalculateHireOnly();
+}
+
+/* ---------- 4. قسم مقارنة المناطق وقرار النقل ---------- */
+function syncRelocFixedInputs() {
+  document.getElementById("relocDailyIncome").value = relocState.dailyIncome ?? "0";
+  document.getElementById("relocWorkers").value = relocState.workersCount ?? 0;
+  document.getElementById("relocBlockPrice").value = relocState.blockPrice ?? 0;
+  document.getElementById("relocMoveBlocks").value = relocState.moveBlocks ?? 0;
+  document.getElementById("relocHappinessDelta").value = relocState.happinessDelta ?? "0";
+  document.getElementById("relocHappinessDays").value = relocState.happinessDays ?? 0;
+  document.getElementById("relocCurMan").value = relocState.curMan ?? 0;
+  document.getElementById("relocCurBag").value = relocState.curBag ?? 0;
+  document.getElementById("relocCurAxe").value = relocState.curAxe ?? "0";
+}
+
+function resetReloc() {
+  relocState = JSON.parse(JSON.stringify(defaultReloc));
+  saveReloc();
+  syncRelocFixedInputs();
+  renderRelocCandidates();
+  recalculateRelocOnly();
+}
+
+function onRelocFixedInput(field, el) {
+  const clean = sanitizeSignedNumberInput(el.value);
+  if (el.value !== clean) el.value = clean;
+  relocState[field] = clean;
+  saveReloc();
+  recalculateRelocOnly();
+}
+
+function setRelocFixedSign(field, sign) {
+  const idMap = {
+    dailyIncome: "relocDailyIncome",
+    happinessDelta: "relocHappinessDelta",
+    curAxe: "relocCurAxe"
+  };
+  const nextRaw = applySignToRaw(relocState[field], sign);
+  relocState[field] = nextRaw;
+  const el = document.getElementById(idMap[field]);
+  if (el) el.value = nextRaw;
+  saveReloc();
+  recalculateRelocOnly();
+}
+
+function onRelocNumInput(field, val) {
+  relocState[field] = Math.max(0, parseFloat(val) || 0);
+  saveReloc();
+  recalculateRelocOnly();
+}
+
+function addRelocCandidate() {
+  relocState.candidates.push({
+    id: Date.now(),
+    name: "منطقة 1",
+    man: 0,
+    bag: 0,
+    axe: "0"
+  });
+  saveReloc();
+  renderRelocCandidates();
+  recalculateRelocOnly();
+}
+
+function removeRelocCandidate(id) {
+  relocState.candidates = relocState.candidates.filter(c => c.id !== id);
+  saveReloc();
+  renderRelocCandidates();
+  recalculateRelocOnly();
+}
+
+function updateRelocCandField(id, field, value) {
+  const c = relocState.candidates.find(x => x.id === id);
+  if (!c) return;
+  if (field === "name") {
+    c.name = value;
+  } else if (field === "axe") {
+    const clean = sanitizeSignedNumberInput(value);
+    c.axe = clean;
+    const inp = document.getElementById(`rc-axe-${id}`);
+    if (inp && inp.value !== clean) inp.value = clean;
+  } else {
+    c[field] = parseFloat(value) || 0;
+  }
+  saveReloc();
+  recalculateRelocOnly();
+}
+
+function setRelocCandSign(id, sign) {
+  const c = relocState.candidates.find(x => x.id === id);
+  if (!c) return;
+  const nextRaw = applySignToRaw(c.axe, sign);
+  c.axe = nextRaw;
+  const inp = document.getElementById(`rc-axe-${id}`);
+  if (inp) inp.value = nextRaw;
+  saveReloc();
+  recalculateRelocOnly();
+}
+
+function renderRelocCandidates() {
+  const box = document.getElementById("relocCandidatesList");
+  if (!relocState.candidates.length) {
+    box.innerHTML = `<div class="sub-text">أضف منطقة أو أكثر للمقارنة مع المنطقة الحالية.</div>`;
+    return;
+  }
+
+  box.innerHTML = relocState.candidates.map((c, idx) => `
+    <div class="item-card worker-card" id="rc-card-${c.id}">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+        <div>
+          <strong style="font-size:0.88rem;">وجهة #${idx + 1}</strong>
+          <span class="worker-tag tag-ok" id="rc-pill-${c.id}">-</span>
+        </div>
+        <button type="button" class="btn-del" onclick="removeRelocCandidate(${c.id})">حذف</button>
+      </div>
+      <div class="grid-4-reloc">
+        <div>
+          <label>تسمية المنطقة</label>
+          <input type="text" value="${escapeAttr(c.name || "منطقة 1")}" placeholder="منطقة 1"
+            oninput="updateRelocCandField(${c.id}, 'name', this.value)" />
+        </div>
+        <div>
+          <label>👤 الراجل (%)</label>
+          <input type="number" inputmode="decimal" step="0.1" value="${c.man}"
+            oninput="updateRelocCandField(${c.id}, 'man', this.value)" />
+        </div>
+        <div>
+          <label>💼 الكرطاب (%)</label>
+          <input type="number" inputmode="decimal" step="0.1" value="${c.bag}"
+            oninput="updateRelocCandField(${c.id}, 'bag', this.value)" />
+        </div>
+        <div>
+          <label>⛏️ الفأس (%)</label>
+          <div class="signed-input-group">
+            <input type="text" inputmode="decimal" id="rc-axe-${c.id}" value="${c.axe}"
+              oninput="updateRelocCandField(${c.id}, 'axe', this.value)" />
+            <div class="sign-stack">
+              <button type="button" class="sign-btn plus" onclick="setRelocCandSign(${c.id}, '+')">+</button>
+              <button type="button" class="sign-btn minus" onclick="setRelocCandSign(${c.id}, '-')">-</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="meta-row">
+        <span>فرق النسب: <strong id="rc-diff-${c.id}">+0.00%</strong></span>
+        <span>ربح يومي متوقع: <strong id="rc-gain-${c.id}">+0.000</strong></span>
+        <span>استرجاع النقل: <strong id="rc-days-${c.id}">-</strong></span>
+      </div>
+    </div>
+  `).join("");
+}
+
+function recalculateRelocOnly() {
+  const dailyIncome = parseSignedNumber(relocState.dailyIncome);
+  const workers = Math.max(0, parseFloat(relocState.workersCount) || 0);
+  const blockPrice = Math.max(0, parseFloat(relocState.blockPrice) || 0);
+  const moveBlocks = Math.max(0, parseFloat(relocState.moveBlocks) || 0);
+  const moveCost = moveBlocks * blockPrice;
+  const happinessDelta = parseSignedNumber(relocState.happinessDelta);
+  const happinessDays = Math.max(0, parseFloat(relocState.happinessDays) || 0);
+
+  const curMan = parseFloat(relocState.curMan) || 0;
+  const curBag = parseFloat(relocState.curBag) || 0;
+  const curAxe = parseSignedNumber(relocState.curAxe);
+
+  const baseDaily = Math.abs(dailyIncome);
+  const happinessDailyEffect = (workers > 0 && happinessDays > 0)
+    ? (workers * happinessDelta * 0.004 * baseDaily)
+    : 0;
+
+  let bestOption = null;
+
+  relocState.candidates.forEach((c) => {
+    const label = (c.name && c.name.trim()) ? c.name.trim() : "منطقة 1";
+    const cMan = parseFloat(c.man) || 0;
+    const cBag = parseFloat(c.bag) || 0;
+    const cAxe = parseSignedNumber(c.axe);
+
+    const netPct = (curMan - cMan) + (curBag - cBag) + (cAxe - curAxe);
+    const rawGain = baseDaily * (netPct / 100);
+    const effectiveGain = rawGain + happinessDailyEffect;
+    const isWorthMove = netPct > 0 && effectiveGain > 0;
+    const paybackDays = isWorthMove
+      ? (moveCost > 0 ? (moveCost / effectiveGain) : 0)
+      : Infinity;
+
+    const cardEl = document.getElementById(`rc-card-${c.id}`);
+    const pillEl = document.getElementById(`rc-pill-${c.id}`);
+    const diffEl = document.getElementById(`rc-diff-${c.id}`);
+    const gainEl = document.getElementById(`rc-gain-${c.id}`);
+    const daysEl = document.getElementById(`rc-days-${c.id}`);
+
+    if (diffEl) {
+      diffEl.textContent = (netPct >= 0 ? "+" : "") + netPct.toFixed(2) + "%";
+      diffEl.className = netPct > 0 ? "pos" : (netPct < 0 ? "neg" : "gold");
+    }
+    if (gainEl) {
+      gainEl.textContent = (effectiveGain >= 0 ? "+" : "") + fmt(effectiveGain);
+      gainEl.className = effectiveGain > 0 ? "pos" : (effectiveGain < 0 ? "neg" : "gold");
+    }
+    if (daysEl) {
+      daysEl.textContent = isWorthMove
+        ? (moveCost > 0 ? (paybackDays.toFixed(1) + " يوم") : "فوري (0 تكلفة)")
+        : "غير مجدٍ";
+      daysEl.className = isWorthMove ? (paybackDays <= 10 ? "pos" : "gold") : "neg";
+    }
+
+    if (cardEl) cardEl.classList.remove("best-card");
+    if (pillEl) {
+      if (!isWorthMove) {
+        pillEl.className = "worker-tag tag-no";
+        pillEl.textContent = "أضعف أو مساوية للحالية";
+      } else {
+        pillEl.className = "worker-tag tag-ok";
+        pillEl.textContent = "أفضل من الحالية";
+      }
+    }
+
+    if (isWorthMove) {
+      if (!bestOption || effectiveGain > bestOption.effectiveGain) {
+        bestOption = {
+          id: c.id,
+          label,
+          netPct,
+          effectiveGain,
+          paybackDays
+        };
+      }
+    }
+  });
+
+  const decBox = document.getElementById("relocVerdict");
+  const hapSummary = `سعادة (${happinessDelta >= 0 ? "+" : ""}${happinessDelta}) لمدة ${happinessDays} يوم`;
+
+  if (!bestOption) {
+    decBox.className = "verdict loss";
+    decBox.innerHTML = `
+      🛑 القرار: ابقَ في المنطقة الحالية ولا تنقل
+      <div class="sub-verdict">
+        ولا منطقة من المضافة تتفوق صافياً على منطقتك الحالية بعد احتساب تكلفة النقل (${fmt(moveCost)}) و${hapSummary}.
+      </div>
+    `;
+  } else {
+    const winCard = document.getElementById(`rc-card-${bestOption.id}`);
+    const winPill = document.getElementById(`rc-pill-${bestOption.id}`);
+    if (winCard) winCard.classList.add("best-card");
+    if (winPill) {
+      winPill.className = "worker-tag tag-best";
+      winPill.textContent = "👑 الأفضل للنقل";
+    }
+
+    const paybackText = moveCost > 0
+      ? `استرجاع تكلفة النقل (${fmt(moveCost)}) خلال ${bestOption.paybackDays.toFixed(1)} يوم`
+      : `بدون تكلفة نقل مالية`;
+
+    decBox.className = "verdict profit";
+    decBox.innerHTML = `
+      ✅ القرار: انقل إلى (${bestOption.label})
+      <div class="sub-verdict">
+        تفوق صافي +${bestOption.netPct.toFixed(2)}% | ربح إضافي تقديري +${fmt(bestOption.effectiveGain)}/يوم | ${paybackText} | ${hapSummary}.
+      </div>
+    `;
+  }
+}
+
+function renderReloc() {
+  syncRelocFixedInputs();
+  renderRelocCandidates();
+  recalculateRelocOnly();
+}
+
+renderEngine();
+renderBatch();
+renderHire();
+renderReloc();
 </script>
-
 </body>
 </html>
