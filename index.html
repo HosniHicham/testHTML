@@ -65,14 +65,17 @@
 
   .mode-switch {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 6px;
     margin-bottom: 12px;
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 780px) {
     .mode-switch {
       grid-template-columns: repeat(2, 1fr);
+    }
+    .mode-switch .span-2-m {
+      grid-column: 1 / -1;
     }
   }
 
@@ -607,6 +610,21 @@
     color: var(--text);
   }
 
+  .about-list {
+    margin: 6px 0 0;
+    padding-right: 18px;
+    color: var(--text);
+    font-size: 0.86rem;
+  }
+
+  .about-list li {
+    margin-bottom: 6px;
+  }
+
+  .about-list strong {
+    color: var(--cyan);
+  }
+
   .hidden {
     display: none;
   }
@@ -617,7 +635,7 @@
   <header>
     <div>
       <h1>📘 محرك War Era الاقتصادي الموحد</h1>
-      <p>الموسوعة والوحدة • الدفعات والمخزون • التوظيف • مقارنة المناطق وقرار النقل</p>
+      <p>الموسوعة والوحدة • الدفعات والمخزون • التوظيف • مقارنة المناطق • حول المنصة</p>
     </div>
     <button class="btn-reset" onclick="resetEverything()">🔄 تصفير الكل</button>
   </header>
@@ -634,6 +652,9 @@
     </button>
     <button class="mode-btn" id="tabReloc" onclick="setViewMode('reloc')">
       🗺️ مقارنة المناطق وقرار النقل
+    </button>
+    <button class="mode-btn span-2-m" id="tabAbout" onclick="setViewMode('about')">
+      ℹ️ حول المنصة (About)
     </button>
   </div>
 
@@ -896,6 +917,31 @@
     <section class="card">
       <div class="sec-title">4️⃣ القرار النهائي للنقل</div>
       <div id="relocVerdict" class="verdict loss">جاري الحساب...</div>
+    </section>
+  </div>
+
+  <!-- الوضع الخامس: حول المنصة (About) -->
+  <div id="viewAbout" class="hidden">
+    <section class="card">
+      <div class="sec-title">
+        <span>ℹ️ عن محرك War Era الاقتصادي الموحد</span>
+        <span class="badge">نسخة محلية • يعمل بدون إنترنت</span>
+      </div>
+      <p class="sub-text" style="font-size:0.86rem; color:var(--text);">
+        أداة عملية مصممة لمساعدتك على اتخاذ قرارات دقيقة وسريعة في لعبة <strong>War Era</strong> فيما يخص التصنيع، المخزون، التوظيف، ونقل الشركات، مع حفظ تلقائي لبياناتك محلياً على جهازك.
+      </p>
+
+      <ul class="about-list">
+        <li><strong>🏭 الموسوعة وحاسبة الوحدة:</strong> استعراض المواد الخام والمنتجات ومسارات التصنيع والاستعمالات، مع حساب تكلفة الوحدة والربح اليومي وإرسال الوصفة مباشرة لحاسبة الدفعات.</li>
+        <li><strong>📊 الدفعات والمخزون والمبيعات:</strong> تتبع المشتريات، كميات الاستهلاك الفعلية، قيمة المخزون المتبقي، وصافي المبيعات بعد الضريبة.</li>
+        <li><strong>👷 حاسبة توظيف العمال:</strong> مقارنة المرشحين وفق الدخل والإنتاج (%) والسعادة والرمح/المهارة مع استبعاد غير المجديين واختيار الأفضل.</li>
+        <li><strong>🗺️ مقارنة المناطق وقرار النقل:</strong> موازنة <strong>الراجل 👤</strong> (أقل أحسن) و<strong>الكرطاب 💼</strong> (أقل أحسن) و<strong>الفأس ⛏️</strong> (أعلى أحسن) مع تكلفة البلوكات وتأثير السعادة لتحديد هل النقل مجدٍ أم الأفضل البقاء في المنطقة الحالية.</li>
+      </ul>
+
+      <div class="meta-row">
+        <span>التخزين: <strong>LocalStorage (تلقائي على المتصفح)</strong></span>
+        <span>الحالة: <strong>جاهز للعمل الفوري</strong></span>
+      </div>
     </section>
   </div>
 </div>
@@ -1219,11 +1265,13 @@ function setViewMode(mode) {
   document.getElementById('viewBatch').classList.toggle('hidden', mode !== 'batch');
   document.getElementById('viewHire').classList.toggle('hidden', mode !== 'hire');
   document.getElementById('viewReloc').classList.toggle('hidden', mode !== 'reloc');
+  document.getElementById('viewAbout').classList.toggle('hidden', mode !== 'about');
 
   document.getElementById('tabEngine').classList.toggle('active', mode === 'engine');
   document.getElementById('tabBatch').classList.toggle('active', mode === 'batch');
   document.getElementById('tabHire').classList.toggle('active', mode === 'hire');
   document.getElementById('tabReloc').classList.toggle('active', mode === 'reloc');
+  document.getElementById('tabAbout').classList.toggle('active', mode === 'about');
 
   if (mode === 'batch') renderBatch();
   if (mode === 'hire') renderHire();
