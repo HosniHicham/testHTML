@@ -908,7 +908,7 @@
 
     <section class="card">
       <div class="sec-title">
-        <span>3️⃣ المناطق المرشحة للنقل</span>
+        <span>3️⃣ المناطق المرشحة للنقل <span class="badge" id="relocCountBadge">1 منطقة</span></span>
         <button type="button" class="btn-add" onclick="addRelocCandidate()">+ إضافة منطقة</button>
       </div>
       <div id="relocCandidatesList"></div>
@@ -950,7 +950,7 @@
 const CATALOG_KEY = "warEraUnifiedCatalog_v8";
 const BATCH_KEY = "warEraUnifiedBatch_v8";
 const HIRE_KEY = "warEraUnifiedHire_v8";
-const RELOC_KEY = "warEraUnifiedReloc_v1";
+const RELOC_KEY = "warEraUnifiedReloc_v2";
 
 const defaultCatalog = [
   {
@@ -2142,6 +2142,22 @@ function renderHire() {
 }
 
 /* ---------- 4. قسم مقارنة المناطق وقرار النقل ---------- */
+function getDefaultAreaName(index) {
+  return `منطقة ${index + 1}`;
+}
+
+function getAreaDisplayName(c, index) {
+  const trimmed = (c.name || "").trim();
+  return trimmed || getDefaultAreaName(index);
+}
+
+function updateRelocCountBadge() {
+  const badge = document.getElementById("relocCountBadge");
+  if (!badge) return;
+  const count = relocState.candidates.length;
+  badge.textContent = count === 1 ? "منطقة 1" : `${count} مناطق`;
+}
+
 function syncRelocFixedInputs() {
   document.getElementById("relocDailyIncome").value = relocState.dailyIncome ?? "0";
   document.getElementById("relocWorkers").value = relocState.workersCount ?? 0;
@@ -2191,9 +2207,10 @@ function onRelocNumInput(field, val) {
 }
 
 function addRelocCandidate() {
+  const nextIndex = relocState.candidates.length;
   relocState.candidates.push({
-    id: Date.now(),
-    name: "منطقة 1",
+    id: Date.now() + nextIndex,
+    name: getDefaultAreaName(nextIndex),
     man: 0,
     bag: 0,
     axe: "0"
@@ -2240,58 +2257,67 @@ function setRelocCandSign(id, sign) {
 
 function renderRelocCandidates() {
   const box = document.getElementById("relocCandidatesList");
+  updateRelocCountBadge();
+
   if (!relocState.candidates.length) {
     box.innerHTML = `<div class="sub-text">أضف منطقة أو أكثر للمقارنة مع المنطقة الحالية.</div>`;
     return;
   }
 
-  box.innerHTML = relocState.candidates.map((c, idx) => `
-    <div class="item-card worker-card" id="rc-card-${c.id}">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
-        <div>
-          <strong style="font-size:0.88rem;">وجهة #${idx + 1}</strong>
-          <span class="worker-tag tag-ok" id="rc-pill-${c.id}">-</span>
+  box.innerHTML = relocState.candidates.map((c, idx) => {
+    const defaultName = getDefaultAreaName(idx);
+    const currentName = (c.name && c.name.trim()) ? c.name : defaultName;
+
+    return `
+      <div class="item-card worker-card" id="rc-card-${c.id}">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+          <div>
+            <strong style="font-size:0.88rem;">${escapeAttr(defaultName)}</strong>
+            <span class="worker-tag tag-ok" id="rc-pill-${c.id}">-</span>
+          </div>
+          <button type="button" class="btn-del" onclick="removeRelocCandidate(${c.id})">حذف</button>
         </div>
-        <button type="button" class="btn-del" onclick="removeRelocCandidate(${c.id})">حذف</button>
-      </div>
-      <div class="grid-4-reloc">
-        <div>
-          <label>تسمية المنطقة</label>
-          <input type="text" value="${escapeAttr(c.name || "منطقة 1")}" placeholder="منطقة 1"
-            oninput="updateRelocCandField(${c.id}, 'name', this.value)" />
-        </div>
-        <div>
-          <label>👤 الراجل (%)</label>
-          <input type="number" inputmode="decimal" step="0.1" value="${c.man}"
-            oninput="updateRelocCandField(${c.id}, 'man', this.value)" />
-        </div>
-        <div>
-          <label>💼 الكرطاب (%)</label>
-          <input type="number" inputmode="decimal" step="0.1" value="${c.bag}"
-            oninput="updateRelocCandField(${c.id}, 'bag', this.value)" />
-        </div>
-        <div>
-          <label>⛏️ الفأس (%)</label>
-          <div class="signed-input-group">
-            <input type="text" inputmode="decimal" id="rc-axe-${c.id}" value="${c.axe}"
-              oninput="updateRelocCandField(${c.id}, 'axe', this.value)" />
-            <div class="sign-stack">
-              <button type="button" class="sign-btn plus" onclick="setRelocCandSign(${c.id}, '+')">+</button>
-              <button type="button" class="sign-btn minus" onclick="setRelocCandSign(${c.id}, '-')">-</button>
+        <div class="grid-4-reloc">
+          <div>
+            <label>تسمية المنطقة</label>
+            <input type="text" value="${escapeAttr(currentName)}" placeholder="${escapeAttr(defaultName)}"
+              oninput="updateRelocCandField(${c.id}, 'name', this.value)" />
+          </div>
+          <div>
+            <label>👤 الراجل (%)</label>
+            <input type="number" inputmode="decimal" step="0.1" value="${c.man}"
+              oninput="updateRelocCandField(${c.id}, 'man', this.value)" />
+          </div>
+          <div>
+            <label>💼 الكرطاب (%)</label>
+            <input type="number" inputmode="decimal" step="0.1" value="${c.bag}"
+              oninput="updateRelocCandField(${c.id}, 'bag', this.value)" />
+          </div>
+          <div>
+            <label>⛏️ الفأس (%)</label>
+            <div class="signed-input-group">
+              <input type="text" inputmode="decimal" id="rc-axe-${c.id}" value="${c.axe}"
+                oninput="updateRelocCandField(${c.id}, 'axe', this.value)" />
+              <div class="sign-stack">
+                <button type="button" class="sign-btn plus" onclick="setRelocCandSign(${c.id}, '+')">+</button>
+                <button type="button" class="sign-btn minus" onclick="setRelocCandSign(${c.id}, '-')">-</button>
+              </div>
             </div>
           </div>
         </div>
+        <div class="meta-row">
+          <span>فرق النسب: <strong id="rc-diff-${c.id}">+0.00%</strong></span>
+          <span>ربح يومي متوقع: <strong id="rc-gain-${c.id}">+0.000</strong></span>
+          <span>استرجاع النقل: <strong id="rc-days-${c.id}">-</strong></span>
+        </div>
       </div>
-      <div class="meta-row">
-        <span>فرق النسب: <strong id="rc-diff-${c.id}">+0.00%</strong></span>
-        <span>ربح يومي متوقع: <strong id="rc-gain-${c.id}">+0.000</strong></span>
-        <span>استرجاع النقل: <strong id="rc-days-${c.id}">-</strong></span>
-      </div>
-    </div>
-  `).join("");
+    `;
+  }).join("");
 }
 
 function recalculateRelocOnly() {
+  updateRelocCountBadge();
+
   const dailyIncome = parseSignedNumber(relocState.dailyIncome);
   const workers = Math.max(0, parseFloat(relocState.workersCount) || 0);
   const blockPrice = Math.max(0, parseFloat(relocState.blockPrice) || 0);
@@ -2311,8 +2337,8 @@ function recalculateRelocOnly() {
 
   let bestOption = null;
 
-  relocState.candidates.forEach((c) => {
-    const label = (c.name && c.name.trim()) ? c.name.trim() : "منطقة 1";
+  relocState.candidates.forEach((c, idx) => {
+    const label = getAreaDisplayName(c, idx);
     const cMan = parseFloat(c.man) || 0;
     const cBag = parseFloat(c.bag) || 0;
     const cAxe = parseSignedNumber(c.axe);
