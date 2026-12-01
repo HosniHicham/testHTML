@@ -68,7 +68,8 @@
     width: 62px;
     height: 62px;
     border-radius: 14px;
-    padding: 4px;
+    padding: 2px;
+    overflow: hidden;
     background: linear-gradient(135deg, rgba(34, 211, 238, 0.35), rgba(168, 85, 247, 0.45));
     border: 1px solid rgba(226, 232, 240, 0.25);
     box-shadow: 0 0 18px rgba(168, 85, 247, 0.28);
@@ -78,9 +79,11 @@
     justify-content: center;
   }
 
-  .brand-logo-wrap svg {
+  .brand-logo-wrap img {
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
     display: block;
   }
 
@@ -706,7 +709,6 @@
     color: var(--cyan);
   }
 
-  /* أنماط حاسبة التصنيع (الندرة والعتاد) */
   .chips {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -845,44 +847,7 @@
   <header>
     <div class="brand-header">
       <div class="brand-logo-wrap" aria-label="WAR ERA ECON BOT - NOVA TECHNOLUTION">
-        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#f8fafc"/>
-              <stop offset="45%" stop-color="#94a3b8"/>
-              <stop offset="100%" stop-color="#e2e8f0"/>
-            </linearGradient>
-            <linearGradient id="neonGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#a855f7"/>
-              <stop offset="55%" stop-color="#6366f1"/>
-              <stop offset="100%" stop-color="#22d3ee"/>
-            </linearGradient>
-          </defs>
-          <!-- ترس معدني خارجي -->
-          <path fill="url(#metalGrad)" stroke="#1e293b" stroke-width="2" d="
-            M55,8 L65,8 L67,17 A43,43 0 0,1 75,20 L83,14 L90,20 L86,28
-            A43,43 0 0,1 91,35 L100,34 L103,43 L95,48
-            A43,43 0 0,1 95,57 L103,62 L100,71 L91,70
-            A43,43 0 0,1 86,77 L90,85 L83,91 L75,85
-            A43,43 0 0,1 67,88 L65,97 L55,97 L53,88
-            A43,43 0 0,1 45,85 L37,91 L30,85 L34,77
-            A43,43 0 0,1 29,70 L20,71 L17,62 L25,57
-            A43,43 0 0,1 25,48 L17,43 L20,34 L29,35
-            A43,43 0 0,1 34,28 L30,20 L37,14 L45,20
-            A43,43 0 0,1 53,17 Z
-            M60,25 A27.5,27.5 0 1,0 60,80 A27.5,27.5 0 1,0 60,25 Z"/>
-          <!-- مؤشر النمو والبيانات داخل الترس -->
-          <rect x="35" y="54" width="6" height="12" rx="1.5" fill="#cbd5e1" opacity="0.85"/>
-          <rect x="44" y="48" width="6" height="18" rx="1.5" fill="#cbd5e1" opacity="0.85"/>
-          <rect x="70" y="50" width="6" height="16" rx="1.5" fill="#cbd5e1" opacity="0.85"/>
-          <!-- سهم اقتصادي صاعد متوهج -->
-          <polyline fill="none" stroke="url(#neonGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"
-            points="22,74 44,49 58,61 94,18"/>
-          <polygon fill="#22d3ee" points="82,16 102,12 98,32"/>
-          <!-- شارة NOVA أسفل الشعار -->
-          <rect x="24" y="99" width="72" height="16" rx="5" fill="#090d1a" stroke="url(#neonGrad)" stroke-width="1.5"/>
-          <text x="60" y="110.5" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-weight="800" letter-spacing="1.2">NOVA</text>
-        </svg>
+        <img src="data:image/jpeg;base64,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" alt="WAR ERA ECON BOT - NOVA TECHNOLUTION">
       </div>
       <div>
         <span class="brand-tag">WAR ERA ECON BOT • NOVA TECHNOLUTION</span>
@@ -914,7 +879,7 @@
     </button>
   </div>
 
-  <!-- الوضع الأول: الموسوعة + حاسبة جدوى الوحدة -->
+  <!-- باقي أقسام التطبيق كما هي تماماً -->
   <div id="viewEngine">
     <div class="cat-tabs" id="catTabs"></div>
     <div class="prod-tabs" id="prodTabs"></div>
@@ -1001,7 +966,6 @@
     </div>
   </div>
 
-  <!-- الوضع الثاني: حاسبة المشتريات والاستهلاك والمخزون والمبيعات -->
   <div id="viewBatch" class="hidden">
     <section class="card">
       <div class="sec-title">
@@ -1059,7 +1023,6 @@
     </section>
   </div>
 
-  <!-- الوضع الثالث: حاسبة الشركة والعمال -->
   <div id="viewHire" class="hidden">
     <section class="card">
       <div class="sec-title">
@@ -1091,7 +1054,6 @@
     </section>
   </div>
 
-  <!-- الوضع الرابع: مقارنة المناطق وقرار النقل -->
   <div id="viewReloc" class="hidden">
     <section class="card">
       <div class="sec-title">
@@ -1176,7 +1138,6 @@
     </section>
   </div>
 
-  <!-- الوضع الخامس: حاسبة التصنيع -->
   <div id="viewCraft" class="hidden">
     <div class="card">
       <div class="sec-title">1️⃣ اختيار مادة التصنيع</div>
@@ -1218,7 +1179,6 @@
     </div>
   </div>
 
-  <!-- الوضع السادس: حول المنصة (About) -->
   <div id="viewAbout" class="hidden">
     <section class="card">
       <div class="sec-title">
@@ -1611,22 +1571,10 @@ function setViewMode(mode) {
   if (mode === 'craft') render();
 }
 
-function saveCatalog() {
-  localStorage.setItem(CATALOG_KEY, JSON.stringify(catalog));
-}
-
-function saveBatch() {
-  localStorage.setItem(BATCH_KEY, JSON.stringify(batchState));
-}
-
-function saveHire() {
-  localStorage.setItem(HIRE_KEY, JSON.stringify(hireState));
-}
-
-function saveReloc() {
-  localStorage.setItem(RELOC_KEY, JSON.stringify(relocState));
-}
-
+function saveCatalog() { localStorage.setItem(CATALOG_KEY, JSON.stringify(catalog)); }
+function saveBatch() { localStorage.setItem(BATCH_KEY, JSON.stringify(batchState)); }
+function saveHire() { localStorage.setItem(HIRE_KEY, JSON.stringify(hireState)); }
+function saveReloc() { localStorage.setItem(RELOC_KEY, JSON.stringify(relocState)); }
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 function resetCatalogPrices() {
@@ -1658,13 +1606,10 @@ function resetEverything() {
   }
 }
 
-/* ---------- 1. قسم الموسوعة وحاسبة الوحدة ---------- */
 function renderCatTabs() {
   const el = document.getElementById('catTabs');
   el.innerHTML = categories.map(c => `
-    <button class="cat-btn ${c.id === activeCat ? 'active' : ''}" onclick="setCat('${c.id}')">
-      ${c.name}
-    </button>
+    <button class="cat-btn ${c.id === activeCat ? 'active' : ''}" onclick="setCat('${c.id}')">${c.name}</button>
   `).join('');
 }
 
@@ -1687,17 +1632,12 @@ function renderProdTabs() {
   `).join('');
 }
 
-function setProd(id) {
-  activeProdId = id;
-  renderEngine();
-}
+function setProd(id) { activeProdId = id; renderEngine(); }
 
 function jumpToProduct(id) {
   activeProdId = id;
   const target = catalog.find(p => p.id === id);
-  if (target && activeCat !== 'all' && activeCat !== target.cat) {
-    activeCat = 'all';
-  }
+  if (target && activeCat !== 'all' && activeCat !== target.cat) activeCat = 'all';
   renderEngine();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -1705,7 +1645,6 @@ function jumpToProduct(id) {
 function getUsagesForProduct(prod) {
   const shortName = prod.name.split('(')[0].trim();
   const results = [];
-
   catalog.forEach(item => {
     if (item.id === prod.id) return;
     const match = item.inputs.find(inp => {
@@ -1723,54 +1662,32 @@ function getUsagesForProduct(prod) {
              (prod.id === 'herbs' && inpClean.includes('أعشاب')) ||
              (prod.id === 'scrap' && inpClean.includes('خردة'));
     });
-
     if (match) {
-      results.push({
-        type: 'product',
-        targetId: item.id,
-        icon: item.icon,
-        label: item.name.split('(')[0].trim(),
-        qty: match.qty
-      });
+      results.push({ type: 'product', targetId: item.id, icon: item.icon, label: item.name.split('(')[0].trim(), qty: match.qty });
     }
   });
-
   if (prod.directUses && prod.directUses.length > 0) {
-    prod.directUses.forEach(u => {
-      results.push({ type: 'direct', icon: '✨', label: u, qty: null });
-    });
+    prod.directUses.forEach(u => results.push({ type: 'direct', icon: '✨', label: u, qty: null }));
   }
-
   return results;
 }
 
 function renderUsages(prod) {
   const listEl = document.getElementById('usagesList');
   const usages = getUsagesForProduct(prod);
-
   if (usages.length === 0) {
     listEl.innerHTML = `<span class="sub-text">لا توجد استعمالات تصنيعية أخرى مسجلة بعد؛ يُستخدم أساساً للتداول في السوق.</span>`;
     return;
   }
-
-  listEl.innerHTML = usages.map(u => {
-    if (u.type === 'product') {
-      return `
-        <div class="usage-chip clickable" onclick="jumpToProduct('${u.targetId}')">
-          <span>${u.icon}</span>
-          <span>${u.label}</span>
-          <span class="usage-badge">${u.qty}x</span>
-        </div>
-      `;
-    }
-    return `<div class="usage-chip"><span>${u.icon}</span><span>${u.label}</span></div>`;
-  }).join('');
+  listEl.innerHTML = usages.map(u => u.type === 'product'
+    ? `<div class="usage-chip clickable" onclick="jumpToProduct('${u.targetId}')"><span>${u.icon}</span><span>${u.label}</span><span class="usage-badge">${u.qty}x</span></div>`
+    : `<div class="usage-chip"><span>${u.icon}</span><span>${u.label}</span></div>`
+  ).join('');
 }
 
 function renderEngineDetails() {
   const prod = catalog.find(p => p.id === activeProdId);
   if (!prod) return;
-
   document.getElementById('facIcon').textContent = prod.factory.icon;
   document.getElementById('facName').textContent = prod.factory.name;
   document.getElementById('prodIcon').textContent = prod.icon;
@@ -1778,7 +1695,6 @@ function renderEngineDetails() {
   document.getElementById('prodRefPrice').textContent = `السوق: ${fmt(prod.price)}`;
   document.getElementById('useIcon').textContent = prod.usage.icon;
   document.getElementById('useName').textContent = prod.usage.name;
-
   document.getElementById('sellPrice').value = prod.price;
   document.getElementById('laborCost').value = prod.labor;
 
@@ -1788,15 +1704,11 @@ function renderEngineDetails() {
       <span class="node-icon">${inp.icon}</span>
       <div class="node-qty">${inp.qty}x</div>
       <div class="node-name">${inp.name}</div>
-      ${inp.price > 0 ? `
-        <input type="number" inputmode="decimal" step="0.001" class="node-price-input"
-               value="${inp.price}"
-               oninput="updateInputPrice(${idx}, this.value)"
-               title="سعر الوحدة الخام">
-      ` : `<div class="sub-text">مورد أساسي</div>`}
+      ${inp.price > 0
+        ? `<input type="number" inputmode="decimal" step="0.001" class="node-price-input" value="${inp.price}" oninput="updateInputPrice(${idx}, this.value)">`
+        : `<div class="sub-text">مورد أساسي</div>`}
     </div>
   `).join('');
-
   renderUsages(prod);
   calculateUnit();
 }
@@ -1819,48 +1731,32 @@ function updateUnitAndCalc() {
 
 function calculateUnit() {
   const prod = catalog.find(p => p.id === activeProdId);
-  const sell = prod.price;
-  const labor = prod.labor;
+  const sell = prod.price, labor = prod.labor;
   const qty = parseFloat(document.getElementById('dailyQty').value) || 0;
   const tax = parseFloat(document.getElementById('unitTaxRate').value) || 0;
-
   const matCost = prod.inputs.reduce((s, i) => s + (i.qty * i.price), 0);
   const unitCost = matCost + labor;
-  const netSell = sell * (1 - tax / 100);
-  const profit = netSell - unitCost;
+  const profit = (sell * (1 - tax / 100)) - unitCost;
   const daily = profit * qty;
 
   document.getElementById('resCost').textContent = fmt(unitCost);
-
   const pEl = document.getElementById('resProfit');
   pEl.textContent = (profit >= 0 ? '+' : '') + fmt(profit);
   pEl.className = profit >= 0 ? 'pos' : 'neg';
-
   const dEl = document.getElementById('resDaily');
   dEl.textContent = (daily >= 0 ? '+' : '') + fmt(daily);
   dEl.className = daily >= 0 ? 'pos' : 'neg';
-
   const decEl = document.getElementById('resDecision');
-  if (profit > 0.015) {
-    decEl.textContent = '✅ مربح جداً (اصنع)';
-    decEl.className = 'pos';
-  } else if (profit > 0) {
-    decEl.textContent = '⚖️ ربح بسيط';
-    decEl.className = 'warn';
-  } else {
-    decEl.textContent = '🛑 خاسر (اشترِ جاهز)';
-    decEl.className = 'neg';
-  }
+  if (profit > 0.015) { decEl.textContent = '✅ مربح جداً (اصنع)'; decEl.className = 'pos'; }
+  else if (profit > 0) { decEl.textContent = '⚖️ ربح بسيط'; decEl.className = 'warn'; }
+  else { decEl.textContent = '🛑 خاسر (اشترِ جاهز)'; decEl.className = 'neg'; }
 }
 
 function matchCatalogItemByInputName(inputName) {
   const clean = inputName.trim();
   return catalog.find(item => {
     const shortName = item.name.split('(')[0].trim();
-    return item.name === clean ||
-           shortName === clean ||
-           clean.includes(shortName) ||
-           shortName.includes(clean) ||
+    return item.name === clean || shortName === clean || clean.includes(shortName) || shortName.includes(clean) ||
            (item.id === 'coal' && clean.includes('فحم')) ||
            (item.id === 'lead' && (clean.includes('رصاص') || clean.includes('معدن'))) ||
            (item.id === 'stone' && clean.includes('حجر')) ||
@@ -1879,198 +1775,69 @@ function pushRecipeToBatch() {
   if (!prod) return;
   const batches = Math.max(1, parseFloat(document.getElementById('dailyQty').value) || 1);
   const baseStamp = Date.now();
-
   prod.inputs.forEach((inp, idx) => {
     if (inp.price <= 0) return;
     const matched = matchCatalogItemByInputName(inp.name);
     const purchaseId = baseStamp + idx;
     const totalNeeded = Number((inp.qty * batches).toFixed(4));
-    batchState.purchases.push({
-      id: purchaseId,
-      catalogId: matched ? matched.id : "__custom__",
-      name: matched ? matched.name : inp.name,
-      qty: totalNeeded,
-      price: inp.price
-    });
-    batchState.usages.push({
-      id: baseStamp + 50 + idx,
-      purchaseId,
-      usedQty: totalNeeded
-    });
+    batchState.purchases.push({ id: purchaseId, catalogId: matched ? matched.id : "__custom__", name: matched ? matched.name : inp.name, qty: totalNeeded, price: inp.price });
+    batchState.usages.push({ id: baseStamp + 50 + idx, purchaseId, usedQty: totalNeeded });
   });
-
-  batchState.sales.push({
-    id: baseStamp + 100,
-    catalogId: prod.id,
-    name: prod.name,
-    qty: batches,
-    price: prod.price
-  });
-
+  batchState.sales.push({ id: baseStamp + 100, catalogId: prod.id, name: prod.name, qty: batches, price: prod.price });
   saveBatch();
   setViewMode('batch');
 }
 
-function renderEngine() {
-  renderCatTabs();
-  renderProdTabs();
-  renderEngineDetails();
-}
+function renderEngine() { renderCatTabs(); renderProdTabs(); renderEngineDetails(); }
 
-/* ---------- 2. قسم حاسبة الدفعات والمخزون والمبيعات ---------- */
 function buildCatalogSelectOptions(selectedId) {
-  const opts = catalog.map(item => `
-    <option value="${item.id}" ${item.id === selectedId ? "selected" : ""}>
-      ${item.icon} ${item.name}
-    </option>
-  `).join("");
-  return `
-    ${opts}
-    <option value="__custom__" ${selectedId === "__custom__" ? "selected" : ""}>✏️ مادة / منتج مخصص (كتابة يدوية)</option>
-  `;
+  const opts = catalog.map(item => `<option value="${item.id}" ${item.id === selectedId ? "selected" : ""}>${item.icon} ${item.name}</option>`).join("");
+  return `${opts}<option value="__custom__" ${selectedId === "__custom__" ? "selected" : ""}>✏️ مادة / منتج مخصص (كتابة يدوية)</option>`;
 }
 
-function saveBatchAndRender() {
-  saveBatch();
-  renderBatch();
-}
-
-function onBatchTaxInput() {
-  batchState.taxRate = parseFloat(document.getElementById("batchTaxRate").value) || 0;
-  saveBatch();
-  recalculateBatchOnly();
-}
-
-function addPurchase() {
-  const firstItem = catalog[0];
-  batchState.purchases.push({
-    id: Date.now(),
-    catalogId: firstItem ? firstItem.id : "__custom__",
-    name: firstItem ? firstItem.name : "",
-    qty: 1,
-    price: firstItem ? firstItem.price : 0
-  });
-  saveBatchAndRender();
-}
-
+function saveBatchAndRender() { saveBatch(); renderBatch(); }
+function onBatchTaxInput() { batchState.taxRate = parseFloat(document.getElementById("batchTaxRate").value) || 0; saveBatch(); recalculateBatchOnly(); }
+function addPurchase() { const firstItem = catalog[0]; batchState.purchases.push({ id: Date.now(), catalogId: firstItem ? firstItem.id : "__custom__", name: firstItem ? firstItem.name : "", qty: 1, price: firstItem ? firstItem.price : 0 }); saveBatchAndRender(); }
 function onPurchaseSelectChange(id, selectedCatalogId) {
   const item = batchState.purchases.find(p => p.id === id);
   if (!item) return;
   item.catalogId = selectedCatalogId;
   if (selectedCatalogId !== "__custom__") {
     const catItem = catalog.find(c => c.id === selectedCatalogId);
-    if (catItem) {
-      item.name = catItem.name;
-      item.price = catItem.price;
-    }
-  } else {
-    item.name = "";
-  }
+    if (catItem) { item.name = catItem.name; item.price = catItem.price; }
+  } else { item.name = ""; }
   saveBatchAndRender();
 }
-
-function updatePurchase(id, field, value) {
-  const item = batchState.purchases.find(p => p.id === id);
-  if (!item) return;
-  item[field] = field === "name" ? value : (parseFloat(value) || 0);
-  saveBatch();
-  recalculateBatchOnly();
-}
-
-function removePurchase(id) {
-  batchState.purchases = batchState.purchases.filter(p => p.id !== id);
-  batchState.usages = batchState.usages.filter(u => u.purchaseId !== id);
-  saveBatchAndRender();
-}
-
-function addUsage() {
-  const defaultPurchaseId = batchState.purchases.length ? batchState.purchases[0].id : null;
-  batchState.usages.push({ id: Date.now(), purchaseId: defaultPurchaseId, usedQty: 0 });
-  saveBatchAndRender();
-}
-
-function updateUsage(id, field, value) {
-  const item = batchState.usages.find(u => u.id === id);
-  if (!item) return;
-  if (field === "purchaseId") {
-    item[field] = Number(value);
-    saveBatchAndRender();
-  } else {
-    item[field] = parseFloat(value) || 0;
-    saveBatch();
-    recalculateBatchOnly();
-  }
-}
-
-function removeUsage(id) {
-  batchState.usages = batchState.usages.filter(u => u.id !== id);
-  saveBatchAndRender();
-}
-
-function addSale() {
-  const defaultSaleItem = catalog.find(c => c.id === "ammo_heavy") || catalog[0];
-  batchState.sales.push({
-    id: Date.now(),
-    catalogId: defaultSaleItem ? defaultSaleItem.id : "__custom__",
-    name: defaultSaleItem ? defaultSaleItem.name : "",
-    qty: 1,
-    price: defaultSaleItem ? defaultSaleItem.price : 0
-  });
-  saveBatchAndRender();
-}
-
+function updatePurchase(id, field, value) { const item = batchState.purchases.find(p => p.id === id); if (!item) return; item[field] = field === "name" ? value : (parseFloat(value) || 0); saveBatch(); recalculateBatchOnly(); }
+function removePurchase(id) { batchState.purchases = batchState.purchases.filter(p => p.id !== id); batchState.usages = batchState.usages.filter(u => u.purchaseId !== id); saveBatchAndRender(); }
+function addUsage() { const defaultPurchaseId = batchState.purchases.length ? batchState.purchases[0].id : null; batchState.usages.push({ id: Date.now(), purchaseId: defaultPurchaseId, usedQty: 0 }); saveBatchAndRender(); }
+function updateUsage(id, field, value) { const item = batchState.usages.find(u => u.id === id); if (!item) return; if (field === "purchaseId") { item[field] = Number(value); saveBatchAndRender(); } else { item[field] = parseFloat(value) || 0; saveBatch(); recalculateBatchOnly(); } }
+function removeUsage(id) { batchState.usages = batchState.usages.filter(u => u.id !== id); saveBatchAndRender(); }
+function addSale() { const defaultSaleItem = catalog.find(c => c.id === "ammo_heavy") || catalog[0]; batchState.sales.push({ id: Date.now(), catalogId: defaultSaleItem ? defaultSaleItem.id : "__custom__", name: defaultSaleItem ? defaultSaleItem.name : "", qty: 1, price: defaultSaleItem ? defaultSaleItem.price : 0 }); saveBatchAndRender(); }
 function onSaleSelectChange(id, selectedCatalogId) {
   const item = batchState.sales.find(s => s.id === id);
   if (!item) return;
   item.catalogId = selectedCatalogId;
   if (selectedCatalogId !== "__custom__") {
     const catItem = catalog.find(c => c.id === selectedCatalogId);
-    if (catItem) {
-      item.name = catItem.name;
-      item.price = catItem.price;
-    }
-  } else {
-    item.name = "";
-  }
+    if (catItem) { item.name = catItem.name; item.price = catItem.price; }
+  } else { item.name = ""; }
   saveBatchAndRender();
 }
-
-function updateSale(id, field, value) {
-  const item = batchState.sales.find(s => s.id === id);
-  if (!item) return;
-  item[field] = field === "name" ? value : (parseFloat(value) || 0);
-  saveBatch();
-  recalculateBatchOnly();
-}
-
-function removeSale(id) {
-  batchState.sales = batchState.sales.filter(s => s.id !== id);
-  saveBatchAndRender();
-}
+function updateSale(id, field, value) { const item = batchState.sales.find(s => s.id === id); if (!item) return; item[field] = field === "name" ? value : (parseFloat(value) || 0); saveBatch(); recalculateBatchOnly(); }
+function removeSale(id) { batchState.sales = batchState.sales.filter(s => s.id !== id); saveBatchAndRender(); }
 
 function recalculateBatchOnly() {
   const usedMap = {};
-  batchState.usages.forEach(u => {
-    if (!u.purchaseId) return;
-    usedMap[u.purchaseId] = (usedMap[u.purchaseId] || 0) + (u.usedQty || 0);
-  });
-
-  let totalBuyCost = 0;
-  let remainingStockValue = 0;
+  batchState.usages.forEach(u => { if (u.purchaseId) usedMap[u.purchaseId] = (usedMap[u.purchaseId] || 0) + (u.usedQty || 0); });
+  let totalBuyCost = 0, remainingStockValue = 0;
   batchState.purchases.forEach(p => {
     const lineTotal = p.qty * p.price;
     totalBuyCost += lineTotal;
     const totalUsed = usedMap[p.id] || 0;
     const remaining = p.qty - totalUsed;
     if (remaining > 0) remainingStockValue += remaining * p.price;
-
-    const nameEl = document.getElementById(`p-name-${p.id}`);
-    const totalEl = document.getElementById(`p-total-${p.id}`);
-    const usedEl = document.getElementById(`p-used-${p.id}`);
-    const remWrapEl = document.getElementById(`p-rem-wrap-${p.id}`);
-    const remEl = document.getElementById(`p-rem-${p.id}`);
-    const warnEl = document.getElementById(`p-warn-${p.id}`);
-
+    const nameEl = document.getElementById(`p-name-${p.id}`), totalEl = document.getElementById(`p-total-${p.id}`), usedEl = document.getElementById(`p-used-${p.id}`), remWrapEl = document.getElementById(`p-rem-wrap-${p.id}`), remEl = document.getElementById(`p-rem-${p.id}`), warnEl = document.getElementById(`p-warn-${p.id}`);
     if (nameEl) nameEl.textContent = p.name || "غير محددة";
     if (totalEl) totalEl.textContent = fmt(lineTotal);
     if (usedEl) usedEl.textContent = totalUsed;
@@ -2078,31 +1845,24 @@ function recalculateBatchOnly() {
     if (remWrapEl) remWrapEl.className = remaining < 0 ? "warn" : "";
     if (warnEl) warnEl.textContent = remaining < 0 ? " (تجاوزت الكمية المشتراة!)" : "";
   });
-
   let totalCraftCost = 0;
   batchState.usages.forEach(u => {
     const linkedPurchase = batchState.purchases.find(p => p.id === u.purchaseId);
     const unitPrice = linkedPurchase ? linkedPurchase.price : 0;
     const usageCost = u.usedQty * unitPrice;
     totalCraftCost += usageCost;
-
-    const unitEl = document.getElementById(`u-unit-${u.id}`);
-    const costEl = document.getElementById(`u-cost-${u.id}`);
+    const unitEl = document.getElementById(`u-unit-${u.id}`), costEl = document.getElementById(`u-cost-${u.id}`);
     if (unitEl) unitEl.textContent = fmt(unitPrice);
     if (costEl) costEl.textContent = fmt(usageCost);
   });
-
   let grossSales = 0;
   batchState.sales.forEach(s => {
     const saleTotal = s.qty * s.price;
     grossSales += saleTotal;
-
-    const nameEl = document.getElementById(`s-name-${s.id}`);
-    const totalEl = document.getElementById(`s-total-${s.id}`);
+    const nameEl = document.getElementById(`s-name-${s.id}`), totalEl = document.getElementById(`s-total-${s.id}`);
     if (nameEl) nameEl.textContent = s.name || "غير محدد";
     if (totalEl) totalEl.textContent = fmt(saleTotal);
   });
-
   const taxRate = parseFloat(document.getElementById("batchTaxRate").value) || 0;
   const netSales = grossSales * (1 - taxRate / 100);
   const craftProfit = netSales - totalCraftCost;
@@ -2111,7 +1871,6 @@ function recalculateBatchOnly() {
   document.getElementById("buyTotalBadge").textContent = fmt(totalBuyCost);
   document.getElementById("craftCostBadge").textContent = fmt(totalCraftCost);
   document.getElementById("sellTotalBadge").textContent = fmt(netSales);
-
   document.getElementById("statTotalBuy").textContent = fmt(totalBuyCost);
   document.getElementById("statCraftCost").textContent = fmt(totalCraftCost);
   document.getElementById("statRemainingStock").textContent = fmt(remainingStockValue);
@@ -2119,383 +1878,82 @@ function recalculateBatchOnly() {
 
   const verdictBox = document.getElementById("verdictBox");
   if (batchState.purchases.length === 0 && batchState.sales.length === 0) {
-    verdictBox.className = "verdict neutral";
-    verdictBox.innerHTML = "أدخل البيانات لحساب النتيجة";
+    verdictBox.className = "verdict neutral"; verdictBox.innerHTML = "أدخل البيانات لحساب النتيجة";
   } else if (craftProfit > 0) {
     verdictBox.className = "verdict profit";
-    verdictBox.innerHTML = `
-      صفقة رابحة: +${fmt(craftProfit)}
-      <div class="sub-verdict">
-        صافي السيولة النقدية (بعد خصم كل المشتريات): ${cashFlowDiff >= 0 ? "+" : ""}${fmt(cashFlowDiff)} | قيمة المخزون المتبقي: ${fmt(remainingStockValue)}
-      </div>
-    `;
+    verdictBox.innerHTML = `صفقة رابحة: +${fmt(craftProfit)}<div class="sub-verdict">صافي السيولة النقدية (بعد خصم كل المشتريات): ${cashFlowDiff >= 0 ? "+" : ""}${fmt(cashFlowDiff)} | قيمة المخزون المتبقي: ${fmt(remainingStockValue)}</div>`;
   } else if (craftProfit < 0) {
     verdictBox.className = "verdict loss";
-    verdictBox.innerHTML = `
-      صفقة خاسرة: ${fmt(craftProfit)}
-      <div class="sub-verdict">
-        تكلفة المواد المستهلكة (${fmt(totalCraftCost)}) أعلى من صافي البيع (${fmt(netSales)})
-      </div>
-    `;
+    verdictBox.innerHTML = `صفقة خاسرة: ${fmt(craftProfit)}<div class="sub-verdict">تكلفة المواد المستهلكة (${fmt(totalCraftCost)}) أعلى من صافي البيع (${fmt(netSales)})</div>`;
   } else {
-    verdictBox.className = "verdict neutral";
-    verdictBox.innerHTML = "تعادل (لا ربح ولا خسارة: 0.000)";
+    verdictBox.className = "verdict neutral"; verdictBox.innerHTML = "تعادل (لا ربح ولا خسارة: 0.000)";
   }
 }
 
 function renderBatch() {
   document.getElementById("batchTaxRate").value = batchState.taxRate ?? 0;
-
-  const purchasesHTML = batchState.purchases.map((p, idx) => {
+  document.getElementById("purchasesList").innerHTML = batchState.purchases.map((p, idx) => {
     const resolvedCatId = p.catalogId || (catalog.some(c => c.name === p.name) ? catalog.find(c => c.name === p.name).id : "__custom__");
+    return `<div class="item-card"><div class="grid-4"><div class="span-full"><label>اختر المادة من المواد المسجلة #${idx + 1}</label><select onchange="onPurchaseSelectChange(${p.id}, this.value)">${buildCatalogSelectOptions(resolvedCatId)}</select>${resolvedCatId === "__custom__" ? `<div class="custom-name-wrap"><input type="text" placeholder="اكتب اسم المادة المخصصة..." value="${p.name}" oninput="updatePurchase(${p.id}, 'name', this.value)" /></div>` : ""}</div><div><label>الكمية المشتراة</label><input type="number" inputmode="decimal" step="any" min="0" value="${p.qty}" oninput="updatePurchase(${p.id}, 'qty', this.value)" /></div><div><label>سعر الوحدة</label><input type="number" inputmode="decimal" step="any" min="0" value="${p.price}" oninput="updatePurchase(${p.id}, 'price', this.value)" /></div><div><button class="btn-del" onclick="removePurchase(${p.id})">حذف</button></div></div><div class="meta-row"><span>المادة: <strong id="p-name-${p.id}">${p.name || "غير محددة"}</strong></span><span>إجمالي الشراء: <strong id="p-total-${p.id}">0.000</strong></span><span>المستهلك: <strong id="p-used-${p.id}">0</strong></span><span id="p-rem-wrap-${p.id}">المتبقي بالمخزون: <strong id="p-rem-${p.id}">0</strong><span id="p-warn-${p.id}"></span></span></div></div>`;
+  }).join("") || `<div class="sub-text">لا توجد مشتريات مضافة.</div>`;
 
-    return `
-      <div class="item-card">
-        <div class="grid-4">
-          <div class="span-full">
-            <label>اختر المادة من المواد المسجلة #${idx + 1}</label>
-            <select onchange="onPurchaseSelectChange(${p.id}, this.value)">
-              ${buildCatalogSelectOptions(resolvedCatId)}
-            </select>
-            ${resolvedCatId === "__custom__" ? `
-              <div class="custom-name-wrap">
-                <input type="text" placeholder="اكتب اسم المادة المخصصة..." value="${p.name}"
-                  oninput="updatePurchase(${p.id}, 'name', this.value)" />
-              </div>
-            ` : ""}
-          </div>
-          <div>
-            <label>الكمية المشتراة</label>
-            <input type="number" inputmode="decimal" step="any" min="0" value="${p.qty}"
-              oninput="updatePurchase(${p.id}, 'qty', this.value)" />
-          </div>
-          <div>
-            <label>سعر الوحدة</label>
-            <input type="number" inputmode="decimal" step="any" min="0" value="${p.price}"
-              oninput="updatePurchase(${p.id}, 'price', this.value)" />
-          </div>
-          <div>
-            <button class="btn-del" onclick="removePurchase(${p.id})">حذف</button>
-          </div>
-        </div>
-        <div class="meta-row">
-          <span>المادة: <strong id="p-name-${p.id}">${p.name || "غير محددة"}</strong></span>
-          <span>إجمالي الشراء: <strong id="p-total-${p.id}">0.000</strong></span>
-          <span>المستهلك: <strong id="p-used-${p.id}">0</strong></span>
-          <span id="p-rem-wrap-${p.id}">
-            المتبقي بالمخزون: <strong id="p-rem-${p.id}">0</strong><span id="p-warn-${p.id}"></span>
-          </span>
-        </div>
-      </div>
-    `;
-  }).join("");
-  document.getElementById("purchasesList").innerHTML = purchasesHTML || `<div class="sub-text">لا توجد مشتريات مضافة.</div>`;
+  document.getElementById("usageList").innerHTML = batchState.usages.map(u => {
+    const options = batchState.purchases.map(p => `<option value="${p.id}" ${p.id === u.purchaseId ? "selected" : ""}>${p.name || "مادة بدون اسم"}</option>`).join("");
+    return `<div class="item-card"><div class="grid-3-usage"><div class="span-full"><label>اختر المادة من المشتريات</label><select onchange="updateUsage(${u.id}, 'purchaseId', this.value)">${options || '<option value="">أضف مادة في المشتريات أولاً</option>'}</select></div><div><label>الكمية المستهلكة</label><input type="number" inputmode="decimal" step="any" min="0" value="${u.usedQty}" oninput="updateUsage(${u.id}, 'usedQty', this.value)" /></div><div><button class="btn-del" onclick="removeUsage(${u.id})">حذف</button></div></div><div class="meta-row"><span>سعر الوحدة المرجعي: <strong id="u-unit-${u.id}">0.000</strong></span><span>تكلفة هذا الاستهلاك: <strong id="u-cost-${u.id}">0.000</strong></span></div></div>`;
+  }).join("") || `<div class="sub-text">لا يوجد استهلاك مضاف.</div>`;
 
-  const usageHTML = batchState.usages.map(u => {
-    const options = batchState.purchases.map(p => `
-      <option value="${p.id}" ${p.id === u.purchaseId ? "selected" : ""}>
-        ${p.name || "مادة بدون اسم"}
-      </option>
-    `).join("");
-
-    return `
-      <div class="item-card">
-        <div class="grid-3-usage">
-          <div class="span-full">
-            <label>اختر المادة من المشتريات</label>
-            <select onchange="updateUsage(${u.id}, 'purchaseId', this.value)">
-              ${options || '<option value="">أضف مادة في المشتريات أولاً</option>'}
-            </select>
-          </div>
-          <div>
-            <label>الكمية المستهلكة</label>
-            <input type="number" inputmode="decimal" step="any" min="0" value="${u.usedQty}"
-              oninput="updateUsage(${u.id}, 'usedQty', this.value)" />
-          </div>
-          <div>
-            <button class="btn-del" onclick="removeUsage(${u.id})">حذف</button>
-          </div>
-        </div>
-        <div class="meta-row">
-          <span>سعر الوحدة المرجعي: <strong id="u-unit-${u.id}">0.000</strong></span>
-          <span>تكلفة هذا الاستهلاك: <strong id="u-cost-${u.id}">0.000</strong></span>
-        </div>
-      </div>
-    `;
-  }).join("");
-  document.getElementById("usageList").innerHTML = usageHTML || `<div class="sub-text">لا يوجد استهلاك مضاف.</div>`;
-
-  const salesHTML = batchState.sales.map((s, idx) => {
+  document.getElementById("salesList").innerHTML = batchState.sales.map((s, idx) => {
     const resolvedCatId = s.catalogId || (catalog.some(c => c.name === s.name) ? catalog.find(c => c.name === s.name).id : "__custom__");
-
-    return `
-      <div class="item-card">
-        <div class="grid-4">
-          <div class="span-full">
-            <label>اختر المنتج المباع من المواد المسجلة #${idx + 1}</label>
-            <select onchange="onSaleSelectChange(${s.id}, this.value)">
-              ${buildCatalogSelectOptions(resolvedCatId)}
-            </select>
-            ${resolvedCatId === "__custom__" ? `
-              <div class="custom-name-wrap">
-                <input type="text" placeholder="اكتب اسم المنتج المخصص..." value="${s.name}"
-                  oninput="updateSale(${s.id}, 'name', this.value)" />
-              </div>
-            ` : ""}
-          </div>
-          <div>
-            <label>الكمية</label>
-            <input type="number" inputmode="decimal" step="any" min="0" value="${s.qty}"
-              oninput="updateSale(${s.id}, 'qty', this.value)" />
-          </div>
-          <div>
-            <label>سعر البيع</label>
-            <input type="number" inputmode="decimal" step="any" min="0" value="${s.price}"
-              oninput="updateSale(${s.id}, 'price', this.value)" />
-          </div>
-          <div>
-            <button class="btn-del" onclick="removeSale(${s.id})">حذف</button>
-          </div>
-        </div>
-        <div class="meta-row">
-          <span>المنتج: <strong id="s-name-${s.id}">${s.name || "غير محدد"}</strong></span>
-          <span>إجمالي البيع قبل الضريبة: <strong id="s-total-${s.id}">0.000</strong></span>
-        </div>
-      </div>
-    `;
-  }).join("");
-  document.getElementById("salesList").innerHTML = salesHTML || `<div class="sub-text">لا توجد مبيعات مضافة.</div>`;
-
+    return `<div class="item-card"><div class="grid-4"><div class="span-full"><label>اختر المنتج المباع من المواد المسجلة #${idx + 1}</label><select onchange="onSaleSelectChange(${s.id}, this.value)">${buildCatalogSelectOptions(resolvedCatId)}</select>${resolvedCatId === "__custom__" ? `<div class="custom-name-wrap"><input type="text" placeholder="اكتب اسم المنتج المخصص..." value="${s.name}" oninput="updateSale(${s.id}, 'name', this.value)" /></div>` : ""}</div><div><label>الكمية</label><input type="number" inputmode="decimal" step="any" min="0" value="${s.qty}" oninput="updateSale(${s.id}, 'qty', this.value)" /></div><div><label>سعر البيع</label><input type="number" inputmode="decimal" step="any" min="0" value="${s.price}" oninput="updateSale(${s.id}, 'price', this.value)" /></div><div><button class="btn-del" onclick="removeSale(${s.id})">حذف</button></div></div><div class="meta-row"><span>المنتج: <strong id="s-name-${s.id}">${s.name || "غير محدد"}</strong></span><span>إجمالي البيع قبل الضريبة: <strong id="s-total-${s.id}">0.000</strong></span></div></div>`;
+  }).join("") || `<div class="sub-text">لا توجد مبيعات مضافة.</div>`;
   recalculateBatchOnly();
 }
 
-/* ---------- 3. قسم حاسبة الشركة والعمال ---------- */
 function evaluateWorker(w, companyIncome) {
-  const income = parseSignedNumber(w.incomeRaw);
-  const prod = parseSignedNumber(w.prodRaw);
-  const happiness = parseSignedNumber(w.happinessRaw);
-  const spear = parseSignedNumber(w.spearRaw);
-
-  const afterIncome = companyIncome + income;
-  const isHireable = income > 0 && prod > 0;
-  const score = (income * 100) + (prod * 1.2) + (happiness * 0.5) + (spear * 3);
-
-  let reason = "";
-  if (income <= 0 && prod <= 0) {
-    reason = "دخل العامل والإنتاج كلاهما غير إيجابي";
-  } else if (income <= 0) {
-    reason = `دخل العامل (${fmt2(income)}) يخفض أو لا يزيد دخل الشركة`;
-  } else if (prod <= 0) {
-    reason = `إنتاج العامل (${fmt2(prod)}%) غير إيجابي`;
-  } else {
-    reason = `يرفع الدخل إلى ${fmt2(afterIncome)} | إنتاج ${fmt2(prod)}% | سعادة ${fmt2(happiness)} | رمح ${fmt2(spear)}`;
-  }
-
+  const income = parseSignedNumber(w.incomeRaw), prod = parseSignedNumber(w.prodRaw), happiness = parseSignedNumber(w.happinessRaw), spear = parseSignedNumber(w.spearRaw);
+  const afterIncome = companyIncome + income, isHireable = income > 0 && prod > 0, score = (income * 100) + (prod * 1.2) + (happiness * 0.5) + (spear * 3);
+  let reason = income <= 0 && prod <= 0 ? "دخل العامل والإنتاج كلاهما غير إيجابي" : income <= 0 ? `دخل العامل (${fmt2(income)}) يخفض أو لا يزيد دخل الشركة` : prod <= 0 ? `إنتاج العامل (${fmt2(prod)}%) غير إيجابي` : `يرفع الدخل إلى ${fmt2(afterIncome)} | إنتاج ${fmt2(prod)}% | سعادة ${fmt2(happiness)} | رمح ${fmt2(spear)}`;
   return { income, prod, happiness, spear, afterIncome, isHireable, score, reason };
 }
-
-function onCompanyIncomeInput() {
-  const el = document.getElementById("companyIncome");
-  const clean = sanitizeSignedNumberInput(el.value);
-  if (el.value !== clean) el.value = clean;
-  hireState.companyIncomeRaw = clean;
-  saveHire();
-  recalculateHireOnly();
-}
-
-function setCompanySign(sign) {
-  const nextRaw = applySignToRaw(hireState.companyIncomeRaw, sign);
-  hireState.companyIncomeRaw = nextRaw;
-  document.getElementById("companyIncome").value = nextRaw;
-  saveHire();
-  recalculateHireOnly();
-}
-
-function addWorker() {
-  const numIndex = hireState.workers.length + 1;
-  hireState.workers.push({
-    id: Date.now(),
-    name: `عامل ${numIndex}`,
-    incomeRaw: "0",
-    prodRaw: "0",
-    happinessRaw: "50",
-    spearRaw: "1"
-  });
-  saveHire();
-  renderHire();
-}
-
-function updateWorker(id, field, value) {
-  const w = hireState.workers.find(x => x.id === id);
-  if (!w) return;
-  if (field === "name") {
-    w.name = value;
-  } else {
-    const clean = sanitizeSignedNumberInput(value);
-    w[field] = clean;
-    const inputEl = document.getElementById(`w-inp-${field}-${id}`);
-    if (inputEl && inputEl.value !== clean) inputEl.value = clean;
-  }
-  saveHire();
-  recalculateHireOnly();
-}
-
-function setWorkerSign(id, field, sign) {
-  const w = hireState.workers.find(x => x.id === id);
-  if (!w) return;
-  const nextRaw = applySignToRaw(w[field], sign);
-  w[field] = nextRaw;
-  const inputEl = document.getElementById(`w-inp-${field}-${id}`);
-  if (inputEl) inputEl.value = nextRaw;
-  saveHire();
-  recalculateHireOnly();
-}
-
-function removeWorker(id) {
-  hireState.workers = hireState.workers.filter(x => x.id !== id);
-  saveHire();
-  renderHire();
-}
-
+function onCompanyIncomeInput() { const el = document.getElementById("companyIncome"); const clean = sanitizeSignedNumberInput(el.value); if (el.value !== clean) el.value = clean; hireState.companyIncomeRaw = clean; saveHire(); recalculateHireOnly(); }
+function setCompanySign(sign) { const nextRaw = applySignToRaw(hireState.companyIncomeRaw, sign); hireState.companyIncomeRaw = nextRaw; document.getElementById("companyIncome").value = nextRaw; saveHire(); recalculateHireOnly(); }
+function addWorker() { const numIndex = hireState.workers.length + 1; hireState.workers.push({ id: Date.now(), name: `عامل ${numIndex}`, incomeRaw: "0", prodRaw: "0", happinessRaw: "50", spearRaw: "1" }); saveHire(); renderHire(); }
+function updateWorker(id, field, value) { const w = hireState.workers.find(x => x.id === id); if (!w) return; if (field === "name") w.name = value; else { const clean = sanitizeSignedNumberInput(value); w[field] = clean; const inputEl = document.getElementById(`w-inp-${field}-${id}`); if (inputEl && inputEl.value !== clean) inputEl.value = clean; } saveHire(); recalculateHireOnly(); }
+function setWorkerSign(id, field, sign) { const w = hireState.workers.find(x => x.id === id); if (!w) return; const nextRaw = applySignToRaw(w[field], sign); w[field] = nextRaw; const inputEl = document.getElementById(`w-inp-${field}-${id}`); if (inputEl) inputEl.value = nextRaw; saveHire(); recalculateHireOnly(); }
+function removeWorker(id) { hireState.workers = hireState.workers.filter(x => x.id !== id); saveHire(); renderHire(); }
 function renderSignedField(id, field, labelText, rawValue) {
-  return `
-    <div>
-      <label>${labelText}</label>
-      <div class="signed-input-group">
-        <input type="text" inputmode="decimal" id="w-inp-${field}-${id}" value="${rawValue ?? '0'}"
-          oninput="updateWorker(${id}, '${field}', this.value)" />
-        <div class="sign-stack">
-          <button type="button" class="sign-btn plus" onclick="setWorkerSign(${id}, '${field}', '+')" title="موجب">+</button>
-          <button type="button" class="sign-btn minus" onclick="setWorkerSign(${id}, '${field}', '-')" title="سالب">-</button>
-        </div>
-      </div>
-    </div>
-  `;
+  return `<div><label>${labelText}</label><div class="signed-input-group"><input type="text" inputmode="decimal" id="w-inp-${field}-${id}" value="${rawValue ?? '0'}" oninput="updateWorker(${id}, '${field}', this.value)" /><div class="sign-stack"><button type="button" class="sign-btn plus" onclick="setWorkerSign(${id}, '${field}', '+')">+</button><button type="button" class="sign-btn minus" onclick="setWorkerSign(${id}, '${field}', '-')">-</button></div></div></div>`;
 }
-
 function recalculateHireOnly() {
   const companyIncome = parseSignedNumber(hireState.companyIncomeRaw);
-  const evaluated = hireState.workers.map(w => ({
-    worker: w,
-    eval: evaluateWorker(w, companyIncome)
-  }));
-
+  const evaluated = hireState.workers.map(w => ({ worker: w, eval: evaluateWorker(w, companyIncome) }));
   const hireableList = evaluated.filter(item => item.eval.isHireable);
   let bestId = null;
-  if (hireableList.length > 0) {
-    hireableList.sort((a, b) => b.eval.score - a.eval.score);
-    bestId = hireableList[0].worker.id;
-  }
-
+  if (hireableList.length > 0) { hireableList.sort((a, b) => b.eval.score - a.eval.score); bestId = hireableList[0].worker.id; }
   evaluated.forEach(({ worker, eval: ev }) => {
-    const cardEl = document.getElementById(`w-card-${worker.id}`);
-    const tagEl = document.getElementById(`w-tag-${worker.id}`);
-    const afterEl = document.getElementById(`w-after-${worker.id}`);
-    const scoreEl = document.getElementById(`w-score-${worker.id}`);
-    const verdictEl = document.getElementById(`w-verdict-${worker.id}`);
-    const reasonEl = document.getElementById(`w-reason-${worker.id}`);
-
     const isBest = worker.id === bestId;
-
-    if (cardEl) {
-      cardEl.className = `item-card worker-card ${isBest ? "best-card" : (!ev.isHireable ? "rejected-card" : "")}`;
-    }
-    if (tagEl) {
-      if (isBest) {
-        tagEl.className = "worker-tag tag-best";
-        tagEl.textContent = "👑 الأفضل بينهم";
-      } else if (!ev.isHireable) {
-        tagEl.className = "worker-tag tag-no";
-        tagEl.textContent = "🛑 قطعي: لا يُوظَّف";
-      } else {
-        tagEl.className = "worker-tag tag-best";
-        tagEl.textContent = "✅ مؤهل للتوظيف";
-      }
-    }
+    const cardEl = document.getElementById(`w-card-${worker.id}`), tagEl = document.getElementById(`w-tag-${worker.id}`), afterEl = document.getElementById(`w-after-${worker.id}`), scoreEl = document.getElementById(`w-score-${worker.id}`), verdictEl = document.getElementById(`w-verdict-${worker.id}`), reasonEl = document.getElementById(`w-reason-${worker.id}`);
+    if (cardEl) cardEl.className = `item-card worker-card ${isBest ? "best-card" : (!ev.isHireable ? "rejected-card" : "")}`;
+    if (tagEl) { if (isBest) { tagEl.className = "worker-tag tag-best"; tagEl.textContent = "👑 الأفضل بينهم"; } else if (!ev.isHireable) { tagEl.className = "worker-tag tag-no"; tagEl.textContent = "🛑 قطعي: لا يُوظَّف"; } else { tagEl.className = "worker-tag tag-best"; tagEl.textContent = "✅ مؤهل للتوظيف"; } }
     if (afterEl) afterEl.textContent = fmt2(ev.afterIncome);
     if (scoreEl) scoreEl.textContent = ev.isHireable ? fmt2(ev.score) : "مرفوض";
-    if (verdictEl) {
-      verdictEl.textContent = ev.isHireable ? "✅ نُوظّفه" : "❌ قطعي: لا يُوظَّف";
-      verdictEl.className = ev.isHireable ? "pos" : "neg";
-    }
+    if (verdictEl) { verdictEl.textContent = ev.isHireable ? "✅ نُوظّفه" : "❌ قطعي: لا يُوظَّف"; verdictEl.className = ev.isHireable ? "pos" : "neg"; }
     if (reasonEl) reasonEl.textContent = ev.reason;
   });
-
   const verdictBox = document.getElementById("hireVerdict");
-  if (hireState.workers.length === 0) {
-    verdictBox.className = "verdict neutral";
-    verdictBox.innerHTML = "أضف عاملاً لحساب القرار";
-  } else if (hireableList.length > 0) {
-    const best = hireableList[0];
-    verdictBox.className = "verdict profit";
-    verdictBox.innerHTML = `
-      ✅ القرار: نُوظّف الأفضل (${best.worker.name || "بدون اسم"})
-      <div class="sub-verdict">
-        دخل ${fmt2(best.eval.income)} | إنتاج ${fmt2(best.eval.prod)}% | سعادة ${fmt2(best.eval.happiness)} | رمح ${fmt2(best.eval.spear)} ← دخل الشركة يصبح ${fmt2(best.eval.afterIncome)}
-      </div>
-    `;
-  } else {
-    verdictBox.className = "verdict loss";
-    verdictBox.innerHTML = `
-      🛑 قرار قطعي: لا يُوظَّف أي عامل من القائمة
-      <div class="sub-verdict">
-        لا يوجد عامل يحقق دخلاً وإنتاجاً إيجابيين في نفس الوقت — دخل الشركة الحالي يبقى ${fmt2(companyIncome)}
-      </div>
-    `;
-  }
+  if (hireState.workers.length === 0) { verdictBox.className = "verdict neutral"; verdictBox.innerHTML = "أضف عاملاً لحساب القرار"; }
+  else if (hireableList.length > 0) { const best = hireableList[0]; verdictBox.className = "verdict profit"; verdictBox.innerHTML = `✅ القرار: نُوظّف الأفضل (${best.worker.name || "بدون اسم"})<div class="sub-verdict">دخل ${fmt2(best.eval.income)} | إنتاج ${fmt2(best.eval.prod)}% | سعادة ${fmt2(best.eval.happiness)} | رمح ${fmt2(best.eval.spear)} ← دخل الشركة يصبح ${fmt2(best.eval.afterIncome)}</div>`; }
+  else { verdictBox.className = "verdict loss"; verdictBox.innerHTML = `🛑 قرار قطعي: لا يُوظَّف أي عامل من القائمة<div class="sub-verdict">لا يوجد عامل يحقق دخلاً وإنتاجاً إيجابيين في نفس الوقت — دخل الشركة الحالي يبقى ${fmt2(companyIncome)}</div>`; }
 }
-
 function renderHire() {
   document.getElementById("companyIncome").value = hireState.companyIncomeRaw ?? "4.16";
-
-  const html = hireState.workers.map((w, idx) => `
-    <div class="item-card worker-card" id="w-card-${w.id}">
-      <div class="grid-worker-metrics">
-        <div class="span-full">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; gap:8px;">
-            <label style="margin:0;">اسم العامل #${idx + 1} <span id="w-tag-${w.id}"></span></label>
-            <button class="btn-del" onclick="removeWorker(${w.id})">حذف</button>
-          </div>
-          <input type="text" placeholder="اسم العامل..." value="${w.name}"
-            oninput="updateWorker(${w.id}, 'name', this.value)" />
-        </div>
-        ${renderSignedField(w.id, "incomeRaw", "دخل العامل", w.incomeRaw)}
-        ${renderSignedField(w.id, "prodRaw", "الإنتاج (%)", w.prodRaw)}
-        ${renderSignedField(w.id, "happinessRaw", "السعادة 😊", w.happinessRaw ?? "50")}
-        ${renderSignedField(w.id, "spearRaw", "الرمح / المهارة 🗡️", w.spearRaw ?? "1")}
-        <div class="span-full">
-          <div class="meta-row">
-            <span>دخل الشركة بعده: <strong id="w-after-${w.id}">0.00</strong></span>
-            <span>نقطة التفاضل: <strong id="w-score-${w.id}">0.00</strong></span>
-            <span>الحكم: <strong id="w-verdict-${w.id}">-</strong></span>
-            <span>السبب: <strong id="w-reason-${w.id}">-</strong></span>
-          </div>
-        </div>
-      </div>
-    </div>
-  `).join("");
-
-  document.getElementById("workersList").innerHTML = html || `<div class="sub-text">لا يوجد عمال مضافون حالياً.</div>`;
+  document.getElementById("workersList").innerHTML = hireState.workers.map((w, idx) => `<div class="item-card worker-card" id="w-card-${w.id}"><div class="grid-worker-metrics"><div class="span-full"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; gap:8px;"><label style="margin:0;">اسم العامل #${idx + 1} <span id="w-tag-${w.id}"></span></label><button class="btn-del" onclick="removeWorker(${w.id})">حذف</button></div><input type="text" placeholder="اسم العامل..." value="${w.name}" oninput="updateWorker(${w.id}, 'name', this.value)" /></div>${renderSignedField(w.id, "incomeRaw", "دخل العامل", w.incomeRaw)}${renderSignedField(w.id, "prodRaw", "الإنتاج (%)", w.prodRaw)}${renderSignedField(w.id, "happinessRaw", "السعادة 😊", w.happinessRaw ?? "50")}${renderSignedField(w.id, "spearRaw", "الرمح / المهارة 🗡️", w.spearRaw ?? "1")}<div class="span-full"><div class="meta-row"><span>دخل الشركة بعده: <strong id="w-after-${w.id}">0.00</strong></span><span>نقطة التفاضل: <strong id="w-score-${w.id}">0.00</strong></span><span>الحكم: <strong id="w-verdict-${w.id}">-</strong></span><span>السبب: <strong id="w-reason-${w.id}">-</strong></span></div></div></div></div>`).join("") || `<div class="sub-text">لا يوجد عمال مضافون حالياً.</div>`;
   recalculateHireOnly();
 }
 
-/* ---------- 4. قسم مقارنة المناطق وقرار النقل ---------- */
-function getDefaultAreaName(index) {
-  return `منطقة ${index + 1}`;
-}
-
-function getAreaDisplayName(c, index) {
-  const trimmed = (c.name || "").trim();
-  return trimmed || getDefaultAreaName(index);
-}
-
-function updateRelocCountBadge() {
-  const badge = document.getElementById("relocCountBadge");
-  if (!badge) return;
-  const count = relocState.candidates.length;
-  badge.textContent = count === 1 ? "منطقة 1" : `${count} مناطق`;
-}
-
+function getDefaultAreaName(index) { return `منطقة ${index + 1}`; }
+function getAreaDisplayName(c, index) { const trimmed = (c.name || "").trim(); return trimmed || getDefaultAreaName(index); }
+function updateRelocCountBadge() { const badge = document.getElementById("relocCountBadge"); if (!badge) return; const count = relocState.candidates.length; badge.textContent = count === 1 ? "منطقة 1" : `${count} مناطق`; }
 function syncRelocFixedInputs() {
   document.getElementById("relocDailyIncome").value = relocState.dailyIncome ?? "0";
   document.getElementById("relocWorkers").value = relocState.workersCount ?? 0;
@@ -2507,274 +1965,54 @@ function syncRelocFixedInputs() {
   document.getElementById("relocCurBag").value = relocState.curBag ?? 0;
   document.getElementById("relocCurAxe").value = relocState.curAxe ?? "0";
 }
-
-function resetReloc() {
-  relocState = JSON.parse(JSON.stringify(defaultReloc));
-  saveReloc();
-  syncRelocFixedInputs();
-  renderRelocCandidates();
-  recalculateRelocOnly();
-}
-
-function onRelocFixedInput(field, el) {
-  const clean = sanitizeSignedNumberInput(el.value);
-  if (el.value !== clean) el.value = clean;
-  relocState[field] = clean;
-  saveReloc();
-  recalculateRelocOnly();
-}
-
-function setRelocFixedSign(field, sign) {
-  const idMap = {
-    dailyIncome: "relocDailyIncome",
-    happinessDelta: "relocHappinessDelta",
-    curAxe: "relocCurAxe"
-  };
-  const nextRaw = applySignToRaw(relocState[field], sign);
-  relocState[field] = nextRaw;
-  const el = document.getElementById(idMap[field]);
-  if (el) el.value = nextRaw;
-  saveReloc();
-  recalculateRelocOnly();
-}
-
-function onRelocNumInput(field, val) {
-  relocState[field] = Math.max(0, parseFloat(val) || 0);
-  saveReloc();
-  recalculateRelocOnly();
-}
-
-function addRelocCandidate() {
-  const nextIndex = relocState.candidates.length;
-  relocState.candidates.push({
-    id: Date.now() + nextIndex,
-    name: getDefaultAreaName(nextIndex),
-    man: 0,
-    bag: 0,
-    axe: "0"
-  });
-  saveReloc();
-  renderRelocCandidates();
-  recalculateRelocOnly();
-}
-
-function removeRelocCandidate(id) {
-  relocState.candidates = relocState.candidates.filter(c => c.id !== id);
-  saveReloc();
-  renderRelocCandidates();
-  recalculateRelocOnly();
-}
-
-function updateRelocCandField(id, field, value) {
-  const c = relocState.candidates.find(x => x.id === id);
-  if (!c) return;
-  if (field === "name") {
-    c.name = value;
-  } else if (field === "axe") {
-    const clean = sanitizeSignedNumberInput(value);
-    c.axe = clean;
-    const inp = document.getElementById(`rc-axe-${id}`);
-    if (inp && inp.value !== clean) inp.value = clean;
-  } else {
-    c[field] = parseFloat(value) || 0;
-  }
-  saveReloc();
-  recalculateRelocOnly();
-}
-
-function setRelocCandSign(id, sign) {
-  const c = relocState.candidates.find(x => x.id === id);
-  if (!c) return;
-  const nextRaw = applySignToRaw(c.axe, sign);
-  c.axe = nextRaw;
-  const inp = document.getElementById(`rc-axe-${id}`);
-  if (inp) inp.value = nextRaw;
-  saveReloc();
-  recalculateRelocOnly();
-}
-
+function resetReloc() { relocState = JSON.parse(JSON.stringify(defaultReloc)); saveReloc(); syncRelocFixedInputs(); renderRelocCandidates(); recalculateRelocOnly(); }
+function onRelocFixedInput(field, el) { const clean = sanitizeSignedNumberInput(el.value); if (el.value !== clean) el.value = clean; relocState[field] = clean; saveReloc(); recalculateRelocOnly(); }
+function setRelocFixedSign(field, sign) { const idMap = { dailyIncome: "relocDailyIncome", happinessDelta: "relocHappinessDelta", curAxe: "relocCurAxe" }; const nextRaw = applySignToRaw(relocState[field], sign); relocState[field] = nextRaw; const el = document.getElementById(idMap[field]); if (el) el.value = nextRaw; saveReloc(); recalculateRelocOnly(); }
+function onRelocNumInput(field, val) { relocState[field] = Math.max(0, parseFloat(val) || 0); saveReloc(); recalculateRelocOnly(); }
+function addRelocCandidate() { const nextIndex = relocState.candidates.length; relocState.candidates.push({ id: Date.now() + nextIndex, name: getDefaultAreaName(nextIndex), man: 0, bag: 0, axe: "0" }); saveReloc(); renderRelocCandidates(); recalculateRelocOnly(); }
+function removeRelocCandidate(id) { relocState.candidates = relocState.candidates.filter(c => c.id !== id); saveReloc(); renderRelocCandidates(); recalculateRelocOnly(); }
+function updateRelocCandField(id, field, value) { const c = relocState.candidates.find(x => x.id === id); if (!c) return; if (field === "name") c.name = value; else if (field === "axe") { const clean = sanitizeSignedNumberInput(value); c.axe = clean; const inp = document.getElementById(`rc-axe-${id}`); if (inp && inp.value !== clean) inp.value = clean; } else c[field] = parseFloat(value) || 0; saveReloc(); recalculateRelocOnly(); }
+function setRelocCandSign(id, sign) { const c = relocState.candidates.find(x => x.id === id); if (!c) return; const nextRaw = applySignToRaw(c.axe, sign); c.axe = nextRaw; const inp = document.getElementById(`rc-axe-${id}`); if (inp) inp.value = nextRaw; saveReloc(); recalculateRelocOnly(); }
 function renderRelocCandidates() {
   const box = document.getElementById("relocCandidatesList");
   updateRelocCountBadge();
-
-  if (!relocState.candidates.length) {
-    box.innerHTML = `<div class="sub-text">أضف منطقة أو أكثر للمقارنة مع المنطقة الحالية.</div>`;
-    return;
-  }
-
+  if (!relocState.candidates.length) { box.innerHTML = `<div class="sub-text">أضف منطقة أو أكثر للمقارنة مع المنطقة الحالية.</div>`; return; }
   box.innerHTML = relocState.candidates.map((c, idx) => {
     const defaultName = getDefaultAreaName(idx);
     const currentName = (c.name && c.name.trim()) ? c.name : defaultName;
-
-    return `
-      <div class="item-card worker-card" id="rc-card-${c.id}">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
-          <div>
-            <strong style="font-size:0.88rem;">${escapeAttr(defaultName)}</strong>
-            <span class="worker-tag tag-ok" id="rc-pill-${c.id}">-</span>
-          </div>
-          <button type="button" class="btn-del" onclick="removeRelocCandidate(${c.id})">حذف</button>
-        </div>
-        <div class="grid-4-reloc">
-          <div>
-            <label>تسمية المنطقة</label>
-            <input type="text" value="${escapeAttr(currentName)}" placeholder="${escapeAttr(defaultName)}"
-              oninput="updateRelocCandField(${c.id}, 'name', this.value)" />
-          </div>
-          <div>
-            <label>👤 الراجل (%)</label>
-            <input type="number" inputmode="decimal" step="0.1" value="${c.man}"
-              oninput="updateRelocCandField(${c.id}, 'man', this.value)" />
-          </div>
-          <div>
-            <label>💼 الكرطاب (%)</label>
-            <input type="number" inputmode="decimal" step="0.1" value="${c.bag}"
-              oninput="updateRelocCandField(${c.id}, 'bag', this.value)" />
-          </div>
-          <div>
-            <label>⛏️ الفأس (%)</label>
-            <div class="signed-input-group">
-              <input type="text" inputmode="decimal" id="rc-axe-${c.id}" value="${c.axe}"
-                oninput="updateRelocCandField(${c.id}, 'axe', this.value)" />
-              <div class="sign-stack">
-                <button type="button" class="sign-btn plus" onclick="setRelocCandSign(${c.id}, '+')">+</button>
-                <button type="button" class="sign-btn minus" onclick="setRelocCandSign(${c.id}, '-')">-</button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="meta-row">
-          <span>فرق النسب: <strong id="rc-diff-${c.id}">+0.00%</strong></span>
-          <span>ربح يومي متوقع: <strong id="rc-gain-${c.id}">+0.000</strong></span>
-          <span>استرجاع النقل: <strong id="rc-days-${c.id}">-</strong></span>
-        </div>
-      </div>
-    `;
+    return `<div class="item-card worker-card" id="rc-card-${c.id}"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;"><div><strong style="font-size:0.88rem;">${escapeAttr(defaultName)}</strong><span class="worker-tag tag-ok" id="rc-pill-${c.id}">-</span></div><button type="button" class="btn-del" onclick="removeRelocCandidate(${c.id})">حذف</button></div><div class="grid-4-reloc"><div><label>تسمية المنطقة</label><input type="text" value="${escapeAttr(currentName)}" placeholder="${escapeAttr(defaultName)}" oninput="updateRelocCandField(${c.id}, 'name', this.value)" /></div><div><label>👤 الراجل (%)</label><input type="number" inputmode="decimal" step="0.1" value="${c.man}" oninput="updateRelocCandField(${c.id}, 'man', this.value)" /></div><div><label>💼 الكرطاب (%)</label><input type="number" inputmode="decimal" step="0.1" value="${c.bag}" oninput="updateRelocCandField(${c.id}, 'bag', this.value)" /></div><div><label>⛏️ الفأس (%)</label><div class="signed-input-group"><input type="text" inputmode="decimal" id="rc-axe-${c.id}" value="${c.axe}" oninput="updateRelocCandField(${c.id}, 'axe', this.value)" /><div class="sign-stack"><button type="button" class="sign-btn plus" onclick="setRelocCandSign(${c.id}, '+')">+</button><button type="button" class="sign-btn minus" onclick="setRelocCandSign(${c.id}, '-')">-</button></div></div></div></div><div class="meta-row"><span>فرق النسب: <strong id="rc-diff-${c.id}">+0.00%</strong></span><span>ربح يومي متوقع: <strong id="rc-gain-${c.id}">+0.000</strong></span><span>استرجاع النقل: <strong id="rc-days-${c.id}">-</strong></span></div></div>`;
   }).join("");
 }
-
 function recalculateRelocOnly() {
   updateRelocCountBadge();
-
-  const dailyIncome = parseSignedNumber(relocState.dailyIncome);
-  const workers = Math.max(0, parseFloat(relocState.workersCount) || 0);
-  const blockPrice = Math.max(0, parseFloat(relocState.blockPrice) || 0);
-  const moveBlocks = Math.max(0, parseFloat(relocState.moveBlocks) || 0);
-  const moveCost = moveBlocks * blockPrice;
-  const happinessDelta = parseSignedNumber(relocState.happinessDelta);
-  const happinessDays = Math.max(0, parseFloat(relocState.happinessDays) || 0);
-
-  const curMan = parseFloat(relocState.curMan) || 0;
-  const curBag = parseFloat(relocState.curBag) || 0;
-  const curAxe = parseSignedNumber(relocState.curAxe);
-
-  const baseDaily = Math.abs(dailyIncome);
-  const happinessDailyEffect = (workers > 0 && happinessDays > 0)
-    ? (workers * happinessDelta * 0.004 * baseDaily)
-    : 0;
-
+  const dailyIncome = parseSignedNumber(relocState.dailyIncome), workers = Math.max(0, parseFloat(relocState.workersCount) || 0), blockPrice = Math.max(0, parseFloat(relocState.blockPrice) || 0), moveBlocks = Math.max(0, parseFloat(relocState.moveBlocks) || 0), moveCost = moveBlocks * blockPrice, happinessDelta = parseSignedNumber(relocState.happinessDelta), happinessDays = Math.max(0, parseFloat(relocState.happinessDays) || 0);
+  const curMan = parseFloat(relocState.curMan) || 0, curBag = parseFloat(relocState.curBag) || 0, curAxe = parseSignedNumber(relocState.curAxe);
+  const baseDaily = Math.abs(dailyIncome), happinessDailyEffect = (workers > 0 && happinessDays > 0) ? (workers * happinessDelta * 0.004 * baseDaily) : 0;
   let bestOption = null;
-
   relocState.candidates.forEach((c, idx) => {
-    const label = getAreaDisplayName(c, idx);
-    const cMan = parseFloat(c.man) || 0;
-    const cBag = parseFloat(c.bag) || 0;
-    const cAxe = parseSignedNumber(c.axe);
-
-    const netPct = (curMan - cMan) + (curBag - cBag) + (cAxe - curAxe);
-    const rawGain = baseDaily * (netPct / 100);
-    const effectiveGain = rawGain + happinessDailyEffect;
-    const isWorthMove = netPct > 0 && effectiveGain > 0;
-    const paybackDays = isWorthMove
-      ? (moveCost > 0 ? (moveCost / effectiveGain) : 0)
-      : Infinity;
-
-    const cardEl = document.getElementById(`rc-card-${c.id}`);
-    const pillEl = document.getElementById(`rc-pill-${c.id}`);
-    const diffEl = document.getElementById(`rc-diff-${c.id}`);
-    const gainEl = document.getElementById(`rc-gain-${c.id}`);
-    const daysEl = document.getElementById(`rc-days-${c.id}`);
-
-    if (diffEl) {
-      diffEl.textContent = (netPct >= 0 ? "+" : "") + netPct.toFixed(2) + "%";
-      diffEl.className = netPct > 0 ? "pos" : (netPct < 0 ? "neg" : "gold");
-    }
-    if (gainEl) {
-      gainEl.textContent = (effectiveGain >= 0 ? "+" : "") + fmt(effectiveGain);
-      gainEl.className = effectiveGain > 0 ? "pos" : (effectiveGain < 0 ? "neg" : "gold");
-    }
-    if (daysEl) {
-      daysEl.textContent = isWorthMove
-        ? (moveCost > 0 ? (paybackDays.toFixed(1) + " يوم") : "فوري (0 تكلفة)")
-        : "غير مجدٍ";
-      daysEl.className = isWorthMove ? (paybackDays <= 10 ? "pos" : "gold") : "neg";
-    }
-
+    const label = getAreaDisplayName(c, idx), cMan = parseFloat(c.man) || 0, cBag = parseFloat(c.bag) || 0, cAxe = parseSignedNumber(c.axe);
+    const netPct = (curMan - cMan) + (curBag - cBag) + (cAxe - curAxe), rawGain = baseDaily * (netPct / 100), effectiveGain = rawGain + happinessDailyEffect, isWorthMove = netPct > 0 && effectiveGain > 0, paybackDays = isWorthMove ? (moveCost > 0 ? (moveCost / effectiveGain) : 0) : Infinity;
+    const cardEl = document.getElementById(`rc-card-${c.id}`), pillEl = document.getElementById(`rc-pill-${c.id}`), diffEl = document.getElementById(`rc-diff-${c.id}`), gainEl = document.getElementById(`rc-gain-${c.id}`), daysEl = document.getElementById(`rc-days-${c.id}`);
+    if (diffEl) { diffEl.textContent = (netPct >= 0 ? "+" : "") + netPct.toFixed(2) + "%"; diffEl.className = netPct > 0 ? "pos" : (netPct < 0 ? "neg" : "gold"); }
+    if (gainEl) { gainEl.textContent = (effectiveGain >= 0 ? "+" : "") + fmt(effectiveGain); gainEl.className = effectiveGain > 0 ? "pos" : (effectiveGain < 0 ? "neg" : "gold"); }
+    if (daysEl) { daysEl.textContent = isWorthMove ? (moveCost > 0 ? (paybackDays.toFixed(1) + " يوم") : "فوري (0 تكلفة)") : "غير مجدٍ"; daysEl.className = isWorthMove ? (paybackDays <= 10 ? "pos" : "gold") : "neg"; }
     if (cardEl) cardEl.classList.remove("best-card");
-    if (pillEl) {
-      if (!isWorthMove) {
-        pillEl.className = "worker-tag tag-no";
-        pillEl.textContent = "أضعف أو مساوية للحالية";
-      } else {
-        pillEl.className = "worker-tag tag-ok";
-        pillEl.textContent = "أفضل من الحالية";
-      }
-    }
-
-    if (isWorthMove) {
-      if (!bestOption || effectiveGain > bestOption.effectiveGain) {
-        bestOption = {
-          id: c.id,
-          label,
-          netPct,
-          effectiveGain,
-          paybackDays
-        };
-      }
-    }
+    if (pillEl) { if (!isWorthMove) { pillEl.className = "worker-tag tag-no"; pillEl.textContent = "أضعف أو مساوية للحالية"; } else { pillEl.className = "worker-tag tag-ok"; pillEl.textContent = "أفضل من الحالية"; } }
+    if (isWorthMove && (!bestOption || effectiveGain > bestOption.effectiveGain)) bestOption = { id: c.id, label, netPct, effectiveGain, paybackDays };
   });
-
-  const decBox = document.getElementById("relocVerdict");
-  const hapSummary = `سعادة (${happinessDelta >= 0 ? "+" : ""}${happinessDelta}) لمدة ${happinessDays} يوم`;
-
-  if (!bestOption) {
-    decBox.className = "verdict loss";
-    decBox.innerHTML = `
-      🛑 القرار: ابقَ في المنطقة الحالية ولا تنقل
-      <div class="sub-verdict">
-        ولا منطقة من المضافة تتفوق صافياً على منطقتك الحالية بعد احتساب تكلفة النقل (${fmt(moveCost)}) و${hapSummary}.
-      </div>
-    `;
-  } else {
-    const winCard = document.getElementById(`rc-card-${bestOption.id}`);
-    const winPill = document.getElementById(`rc-pill-${bestOption.id}`);
+  const decBox = document.getElementById("relocVerdict"), hapSummary = `سعادة (${happinessDelta >= 0 ? "+" : ""}${happinessDelta}) لمدة ${happinessDays} يوم`;
+  if (!bestOption) { decBox.className = "verdict loss"; decBox.innerHTML = `🛑 القرار: ابقَ في المنطقة الحالية ولا تنقل<div class="sub-verdict">ولا منطقة من المضافة تتفوق صافياً على منطقتك الحالية بعد احتساب تكلفة النقل (${fmt(moveCost)}) و${hapSummary}.</div>`; }
+  else {
+    const winCard = document.getElementById(`rc-card-${bestOption.id}`), winPill = document.getElementById(`rc-pill-${bestOption.id}`);
     if (winCard) winCard.classList.add("best-card");
-    if (winPill) {
-      winPill.className = "worker-tag tag-best";
-      winPill.textContent = "👑 الأفضل للنقل";
-    }
-
-    const paybackText = moveCost > 0
-      ? `استرجاع تكلفة النقل (${fmt(moveCost)}) خلال ${bestOption.paybackDays.toFixed(1)} يوم`
-      : `بدون تكلفة نقل مالية`;
-
+    if (winPill) { winPill.className = "worker-tag tag-best"; winPill.textContent = "👑 الأفضل للنقل"; }
+    const paybackText = moveCost > 0 ? `استرجاع تكلفة النقل (${fmt(moveCost)}) خلال ${bestOption.paybackDays.toFixed(1)} يوم` : `بدون تكلفة نقل مالية`;
     decBox.className = "verdict profit";
-    decBox.innerHTML = `
-      ✅ القرار: انقل إلى (${bestOption.label})
-      <div class="sub-verdict">
-        تفوق صافي +${bestOption.netPct.toFixed(2)}% | ربح إضافي تقديري +${fmt(bestOption.effectiveGain)}/يوم | ${paybackText} | ${hapSummary}.
-      </div>
-    `;
+    decBox.innerHTML = `✅ القرار: انقل إلى (${bestOption.label})<div class="sub-verdict">تفوق صافي +${bestOption.netPct.toFixed(2)}% | ربح إضافي تقديري +${fmt(bestOption.effectiveGain)}/يوم | ${paybackText} | ${hapSummary}.</div>`;
   }
 }
+function renderReloc() { syncRelocFixedInputs(); renderRelocCandidates(); recalculateRelocOnly(); }
 
-function renderReloc() {
-  syncRelocFixedInputs();
-  renderRelocCandidates();
-  recalculateRelocOnly();
-}
-
-/* ---------- 5. قسم حاسبة التصنيع ---------- */
 const AR='٠١٢٣٤٥٦٧٨٩';
 const num=v=>{v=String(v??'').replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[٫,]/g,'.');const n=parseFloat(v);return isNaN(n)?0:n};
 const f3=n=>(n||0).toFixed(3);
@@ -2783,15 +2021,7 @@ const rar=()=>RAR.find(r=>r.id===S.sel.rar);
 const mat=id=>S.mats.find(m=>m.id===id);
 const key=()=>S.sel.item+'|'+S.sel.rar;
 
-function pickRar(id){
-  S.sel.rar=id;
-  const cur=S.items.find(i=>i.id===S.sel.item);
-  if(!cur||(cur.g==='سلاح'&&cur.r!==id)){
-    const w=S.items.find(i=>i.g==='سلاح'&&i.r===id);
-    if(w)S.sel.item=w.id;
-  }
-  save();render();
-}
+function pickRar(id){ S.sel.rar=id; const cur=S.items.find(i=>i.id===S.sel.item); if(!cur||(cur.g==='سلاح'&&cur.r!==id)){ const w=S.items.find(i=>i.g==='سلاح'&&i.r===id); if(w)S.sel.item=w.id; } save();render(); }
 function pickItem(id){S.sel.item=id;const it=S.items.find(i=>i.id===id);if(it&&it.r)S.sel.rar=it.r;save();render()}
 function setSel(k,v){S.sel[k]=num(v);save();calc()}
 function setSale(v){S.sales[key()]=v;save();calc()}
@@ -2804,15 +2034,10 @@ function fillAdd(){
   document.getElementById('addSel').innerHTML=S.mats.filter(m=>!used.includes(m.id)).map(m=>`<option value="${m.id}">${m.icon} ${esc(m.name)}</option>`).join('')+'<option value="__new__">✏️ مادة جديدة...</option>';
   syncAdd();
 }
-function syncAdd(){const n=document.getElementById('addSel').value==='__new__';
-  document.getElementById('newN').classList.toggle('hid',!n);document.getElementById('newI').classList.toggle('hid',!n)}
+function syncAdd(){const n=document.getElementById('addSel').value==='__new__'; document.getElementById('newN').classList.toggle('hid',!n);document.getElementById('newI').classList.toggle('hid',!n)}
 function addMat(){
   let id=document.getElementById('addSel').value;
-  if(id==='__new__'){
-    const name=document.getElementById('addName').value.trim();if(!name)return;
-    id='m'+Date.now();
-    S.mats.push({id,name,icon:document.getElementById('addIcon').value||'📦',price:''});
-  }
+  if(id==='__new__'){ const name=document.getElementById('addName').value.trim();if(!name)return; id='m'+Date.now(); S.mats.push({id,name,icon:document.getElementById('addIcon').value||'📦',price:''}); }
   S.recipes[S.sel.rar].push({m:id,q:num(document.getElementById('addQ').value)||1});
   save();document.getElementById('addBox').classList.add('hid');render();
 }
@@ -2830,14 +2055,7 @@ function render(){
   document.getElementById('tax').value=S.sel.tax;
   document.getElementById('rows').innerHTML=S.recipes[r.id].map((x,i)=>{
     const m=mat(x.m)||{name:'؟',icon:'❔',price:''};
-    return `<div class="row" style="--rc:${r.c}">
-      <div class="rt"><span>${m.icon} ${esc(m.name)}</span><button class="del" onclick="delRow(${i})">حذف</button></div>
-      <div class="rg">
-        <div><label>الكمية لكل قطعة</label><input inputmode="decimal" value="${x.q}" oninput="setQ(${i},this.value)"></div>
-        <div><label>سعر الوحدة في السوق</label><input inputmode="decimal" value="${m.price}" oninput="setP('${x.m}',this.value)"></div>
-      </div>
-      <div class="auto"><span>المستهلك: <b id="n${i}">0</b></span><span>التكلفة: <b id="c${i}">0.000</b></span></div>
-    </div>`}).join('')||'<div style="color:var(--mu)">لا توجد مواد في هذه الوصفة.</div>';
+    return `<div class="row" style="--rc:${r.c}"><div class="rt"><span>${m.icon} ${esc(m.name)}</span><button class="del" onclick="delRow(${i})">حذف</button></div><div class="rg"><div><label>الكمية لكل قطعة</label><input inputmode="decimal" value="${x.q}" oninput="setQ(${i},this.value)"></div><div><label>سعر الوحدة في السوق</label><input inputmode="decimal" value="${m.price}" oninput="setP('${x.m}',this.value)"></div></div><div class="auto"><span>المستهلك: <b id="n${i}">0</b></span><span>التكلفة: <b id="c${i}">0.000</b></span></div></div>`}).join('')||'<div style="color:var(--mu)">لا توجد مواد في هذه الوصفة.</div>';
   calc();
 }
 function calc(){
